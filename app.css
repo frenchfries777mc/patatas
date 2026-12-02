@@ -176,3 +176,17 @@ a{color:#7fb4e8}
 .msg .who:hover{text-decoration:underline}
 .card label{display:flex;align-items:center;gap:6px;font-size:14px}
 .card input[type=date]{background:var(--bg4);border:0;border-radius:8px;padding:8px}
+.poll{display:flex;flex-direction:column;gap:4px;max-width:420px;margin-top:2px}
+.po{position:relative;display:flex;justify-content:space-between;gap:8px;align-items:center;text-align:left;border:1px solid var(--bg4);background:var(--bg1);border-radius:8px;padding:8px 10px;overflow:hidden;min-height:36px}
+.po .pb{position:absolute;left:0;top:0;bottom:0;background:var(--bg4);opacity:.7;z-index:0}
+.po .pt,.po .pn{position:relative;z-index:1}
+.po .pn{color:var(--mu);font-size:12px;white-space:nowrap}
+.po.me{border-color:var(--ac)}
+.po:disabled{opacity:.8;cursor:default}
+.fl{display:inline-flex;flex-direction:column;gap:4px;margin-top:4px;color:var(--ac);word-break:break-all}
+a.fl{display:inline-block;background:var(--bg1);border:1px solid var(--bg4);border-radius:8px;padding:8px 10px}
+.tray input[type=text],.tray select{background:var(--bg4);border:0;border-radius:8px;padding:8px 10px;min-width:0}
+.tray label{display:flex;align-items:center;gap:6px;font-size:14px}
+.chp .top{height:auto;min-height:52px;flex-wrap:wrap;row-gap:0;padding-top:6px;padding-bottom:6px}
+.chp .top>span:first-child{flex:1 1 90px;min-width:0}
+.chp .top>span:last-child{flex-wrap:wrap;justify-content:flex-end}
