@@ -50,9 +50,10 @@ function muted(id){var t=S.mutes[id];return t!=null&&t>Date.now()}
 function chMuted(c){return muted(c.id)||muted(c.server_id||(S.cur&&S.cur.id))}
 function pinged(m){return (m.mentions||[]).indexOf(me.id)>=0||!!m.mention_all||(m.mention_roles||[]).some(function(id){return (S.myRoles[m.server_id]||[]).indexOf(id)>=0})}
 async function loadAcl(){var ids=S.chans.map(function(c){return c.id});if(!ids.length){S.acl=[];return}var r=await sb.from('ptt_chan_acl').select('*').in('channel_id',ids);S.acl=r.data||[]}
-async function syncAccess(){if(!S.cur)return;var cur=S.ch&&S.ch.id;await Promise.all([loadRoles(),refreshChans()]);await loadAcl();await loadUnread();
+async function syncAccess(){if(!S.cur)return;var cur=S.ch&&S.ch.id;await Promise.all([loadRoles(),refreshChans()]);await loadAcl();await loadUnread();if(can('messages'))loadRptN();else S.rptN=0;
   if(cur&&!S.ch){S.view='chat';return openChan(S.chans[0]&&S.chans[0].id)}renderRail();renderChans();renderMembers();if(S.view==='chat')renderMain()}
 async function loadMedia(id){var a=await Promise.all([sb.from('ptt_emojis').select('*').eq('server_id',id).order('name'),sb.from('ptt_stickers').select('*').eq('server_id',id).order('created_at')]);S.emojis=a[0].data||[];S.stickers=a[1].data||[]}
+Object.assign(ERR,{'automod_words':'이 서버에서 쓸 수 없는 말이 들어 있어요','automod_links':'이 서버에서는 링크를 올릴 수 없어요','automod_mentions':'한 번에 멘션할 수 있는 사람 수를 넘었어요','automod_spam':'너무 빨리 글을 올리고 있어요. 잠시 뒤에 해 주세요','automod_many':'금지 단어는 50개까지예요','reported':'이미 신고한 글이에요','ratelimit':'신고는 한 시간에 10번까지 할 수 있어요','self':'내가 쓴 글은 신고할 수 없어요'});
 function errText(er){var m=String((er&&er.message)||er||'');for(var k in ERR)if(m.indexOf(k)>=0)return ERR[k];return '처리하지 못했어요. 잠시 뒤 다시 해 주세요'}
 function note(t){var n=$('note');if(!n)return;n.textContent=t;n.style.display=t?'block':'none';clearTimeout(noteT);if(t)noteT=setTimeout(function(){note('')},5000)}
 async function rpc(n,a){var r=await sb.rpc(n,a||{});if(r.error)throw r.error;return r.data}
@@ -64,7 +65,15 @@ function myRole(){return S.cur?S.cur.role:null}
 function isAdmin(){var r=myRole();return r==='owner'||r==='admin'}
 var PERMS=[['channels','채널 만들기·고치기·지우기, 비공개·접근 설정'],['messages','다른 사람 글 지우기'],['pins','글 고정·해제'],['members','타임아웃·내보내기'],['bans','차단·차단 풀기'],['invites','초대 링크 관리'],['emojis','이모티콘·스티커 관리'],['audit','감사 로그 보기'],['events','이벤트 만들기·지우기'],['everyone','@everyone·@here·역할 멘션 쓰기']];
 var ACT={invite_create:'초대 링크를 만들었어요',invite_revoke:'초대 링크를 껐어요',kick:'내보냈어요',ban:'차단했어요',unban:'차단을 풀었어요',timeout:'타임아웃을 줬어요',timeout_off:'타임아웃을 풀었어요',set_admin:'관리자로 올렸어요',set_member:'관리자를 해제했어요',transfer:'서버 주인을 넘겼어요',server_edit:'서버 이름·색을 바꿨어요',channel_create:'채널을 만들었어요',channel_edit:'채널을 고쳤어요',channel_delete:'채널을 지웠어요',channel_private:'채널을 비공개로 바꿨어요',channel_public:'채널을 공개로 바꿨어요',channel_acl:'채널 접근 권한을 바꿨어요',role_create:'역할을 만들었어요',role_edit:'역할을 고쳤어요',role_delete:'역할을 지웠어요',role_give:'역할을 줬어요',role_take:'역할을 뺐어요',msg_delete:'글을 지웠어요',pin:'글을 고정했어요',unpin:'고정을 풀었어요',emoji_add:'이모티콘을 올렸어요',emoji_del:'이모티콘을 지웠어요',sticker_add:'스티커를 올렸어요',sticker_del:'스티커를 지웠어요',event_create:'이벤트를 만들었어요',event_delete:'이벤트를 지웠어요',webhook_create:'웹훅을 만들었어요',webhook_delete:'웹훅을 지웠어요'};
+Object.assign(ACT,{automod:'자동 관리를 바꿨어요',report_dismiss:'신고를 무시했어요',report_delete:'신고된 글을 지웠어요',report_timeout:'신고된 글을 지우고 타임아웃을 줬어요'});
 var UID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+var RSN={spam:'스팸·광고',abuse:'욕설·괴롭힘',nsfw:'부적절한 내용',other:'기타'},rtRpt=null;
+async function loadRptN(){if(!S.cur||!can('messages')){S.rptN=0;return}var sid=S.cur.id,r=await sb.from('ptt_reports').select('id',{count:'exact',head:true}).eq('server_id',sid).eq('status','open');if(S.cur&&S.cur.id===sid){S.rptN=r.count||0;renderChans()}}
+async function loadReports(){var sid=S.cur.id,r=await sb.from('ptt_reports').select('*').eq('server_id',sid).eq('status','open').order('id',{ascending:false}).limit(60);if(!S.cur||S.cur.id!==sid)return;S.rpts=r.data||[];S.rptN=S.rpts.length;var ids=[];S.rpts.forEach(function(x){ids.push(x.reporter);if(x.target)ids.push(x.target)});await loadNames(ids);if(S.view==='reports')renderMain();renderChans()}
+async function loadAutomod(){var sid=S.cur.id,r=await sb.from('ptt_automod').select('*').eq('server_id',sid).maybeSingle();if(!S.cur||S.cur.id!==sid)return;var d=r.data||{};S.automod={sid:sid,enabled:!!d.enabled,words:d.words||[],links:!!d.links,max_mentions:d.max_mentions||0,spam_n:d.spam_n||0}}
+function subReports(id){if(rtRpt){sb.removeChannel(rtRpt);rtRpt=null}var f='server_id=eq.'+id;
+  rtRpt=sb.channel('ptt-r-'+id).on('postgres_changes',{event:'INSERT',schema:'public',table:'ptt_reports',filter:f},function(){if(can('messages')){S.rptN=(S.rptN||0)+1;renderChans();if(S.view==='reports')loadReports()}})
+   .on('postgres_changes',{event:'UPDATE',schema:'public',table:'ptt_reports',filter:f},function(){if(can('messages')){loadRptN();if(S.view==='reports')loadReports()}}).subscribe()}
 function rolesOf(u){return (S.mr[u]||[]).map(function(id){return S.roles.filter(function(r){return r.id===id})[0]}).filter(Boolean).sort(function(a,b){return b.pos-a.pos})}
 function can(p){if(isAdmin())return true;return rolesOf(me.id).some(function(r){return r.perms.indexOf(p)>=0})}
 function canSend(c){if(isAdmin())return true;var ids=S.mr[me.id]||[],rows=S.acl.filter(function(a){return a.channel_id===c.id&&(a.kind==='member'&&a.user_id===me.id||a.kind==='role'&&ids.indexOf(a.role_id)>=0)}),ok=rows.some(function(a){return a.can_send});
@@ -138,7 +147,7 @@ async function openServer(id,chId){
   S.cur=s;lsSet('ptt_last',id);S.view='chat';S.reply=null;S.editing=null;S.online={};S.typing={};
   var a=await Promise.all([sb.from('ptt_channels').select('*').eq('server_id',id).order('pos'),sb.from('ptt_members').select('user_id,role,nick,muted_until,joined_at,agreed_at').eq('server_id',id)]);
   S.chans=a[0].data||[];S.members=a[1].data||[];S.roles=[];S.mr={};S.acl=[];await Promise.all([loadRoles(),loadAcl()]);await loadNames(S.members.map(function(m){return m.user_id}));await loadProfiles(S.members.map(function(m){return m.user_id}));await loadMedia(id);S.atts=[];S.pollForm=false;S.tray=false;
-  subServer(id);
+  subServer(id);S.rptN=0;S.rpts=[];S.automod=null;S.rpt=null;subReports(id);if(can('messages'))loadRptN();
   var want=chId||lsGet('ptt_ch_'+id),c=S.chans.filter(function(x){return x.id===want})[0]||S.chans[0];
   await openChan(c?c.id:null);
   if(needsAgree()&&S.cur&&S.cur.id===id){S.view='rules';S.pane='chat';render()}
@@ -278,7 +287,8 @@ function renderChans(){
     h('button',{c:'lnk',t:'이벤트','aria-label':'서버 이벤트',onclick:function(){S.view='events';S.events=[];S.rsvp=[];S.pane='chat';renderMain();setPane('chat');loadEvents()}}),
     (S.cur.welcome||S.cur.rules||S.cur.description)?h('button',{c:'lnk',t:'소개','aria-label':'서버 소개와 규칙',onclick:function(){S.view='rules';S.pane='chat';renderMain();setPane('chat')}}):null,
     can('invites')?h('button',{c:'lnk',t:'초대',onclick:function(){S.view='invite';S.pane='chat';loadInvites().then(renderMain);renderMain();setPane('chat')}}):null,
-    h('button',{c:'lnk',t:'설정','aria-label':'서버 설정',onclick:function(){S.view='server';setPane('chat');(can('bans')?loadBans():Promise.resolve()).then(renderMain);renderMain()}})));
+    (can('messages')&&S.rptN)?h('button',{c:'lnk',t:'🚩'+S.rptN,'aria-label':'신고함',onclick:function(){S.view='reports';S.rpts=[];S.pane='chat';renderMain();setPane('chat');loadReports()}}):null,
+    h('button',{c:'lnk',t:'설정','aria-label':'서버 설정',onclick:function(){S.view='server';setPane('chat');Promise.all([can('bans')?loadBans():null,isAdmin()?loadAutomod():null,can('messages')?loadRptN():null]).then(renderMain);renderMain()}})));
   if(S.cur.banner_path)p.appendChild(h('div',{c:'bnr',s:'background-image:url("'+pubUrl(S.cur.banner_path)+'")'}));
   p.appendChild(top);var box=h('div',{c:'chs'}),cats=[];
   S.chans.forEach(function(c){if(cats.indexOf(c.cat)<0)cats.push(c.cat)});
@@ -309,7 +319,7 @@ function renderMain0(){
   if(!me){m.appendChild(head(h('span',{c:'t',t:'Patatas'})));m.appendChild(h('div',{c:'login'},h('img',{src:'logo.svg',alt:'',width:72,height:72,s:'border-radius:20px;margin-bottom:10px'}),h('h2',{t:'Patatas'}),h('p',{t:'Frenchfries777 계정으로 로그인하면 서버를 만들고 대화할 수 있어요.',s:'color:var(--mu);margin:0'}),h('button',{c:'btn p',t:'로그인 / 회원가입',onclick:function(){FFAuth.openLogin('in')}})));return}
   var v=S.view;if(v==='chat'&&(!S.cur||!S.ch))v=S.cur?'chat':'home';
   if(v==='home')return viewHome(m);if(v==='join')return viewJoin(m);if(v==='invite')return viewInvite(m);if(v==='server')return viewServer(m);if(v==='chset')return viewChset(m);
-  if(v==='events')return viewEvents(m);if(v==='rules')return viewRules(m);if(v==='audit')return viewAudit(m);if(v==='search')return viewSearch(m);if(v==='pins')return viewPins(m);
+  if(v==='events')return viewEvents(m);if(v==='rules')return viewRules(m);if(v==='audit')return viewAudit(m);if(v==='reports')return viewReports(m);if(v==='search')return viewSearch(m);if(v==='pins')return viewPins(m);
   if(!S.ch){m.appendChild(head(h('span',{c:'t',t:S.cur.name})));m.appendChild(h('div',{c:'pg'},h('p',{t:'채널이 없어요.',s:'color:var(--mu)'})));return}
   viewChat(m);
 }
@@ -487,6 +497,36 @@ function viewAudit(m){
   S.audit.forEach(function(a){var tg=a.target?(UID.test(a.target)?nameOf(a.target):a.target):'';
     pg.appendChild(h('div',{c:'li'},h('span',{c:'sp'},h('b',{t:a.actor?nameOf(a.actor):'알 수 없음'}),' '+(tg?'· '+tg+' · ':'· ')+(ACT[a.action]||a.action)+(a.detail?' ('+a.detail+')':'')),h('small',{t:fmt(a.created_at)})))});
   m.appendChild(pg)}
+function viewReports(m){
+  m.appendChild(head(h('span',{c:'t',t:'신고함'}),h('span',{c:'tp',t:S.cur.name}),h('button',{c:'btn',t:'닫기',onclick:function(){S.view='server';renderMain()}})));
+  var pg=h('div',{c:'pg'});if(!S.rpts.length)pg.appendChild(h('p',{t:'처리할 신고가 없어요.',s:'color:var(--mu)'}));
+  S.rpts.forEach(function(x){
+    var done=function(a){return function(){act(async function(){((await rpc('ptt_resolve_report',{rid:x.id,sact:a}))||[]).forEach(function(pt){dropFile(pt)});await loadReports()})}};
+    var c=h('div',{c:'card'},h('div',{c:'row'},h('b',{t:RSN[x.reason]||x.reason}),h('small',{t:fmt(x.created_at)})),
+      h('p',{t:'“'+x.snap+'”',s:'white-space:pre-wrap;word-break:break-word'}),
+      h('small',{t:'쓴 사람 '+(x.target?nameOf(x.target):'웹훅')+' · 신고한 사람 '+nameOf(x.reporter)+(x.note?' · '+x.note:'')}));
+    c.appendChild(h('div',{c:'row'},
+      h('button',{c:'btn',t:'글로 가기',onclick:function(){act(function(){S.pane='chat';return openChan(x.channel_id,x.msg_id,true)})}}),
+      h('button',{c:'btn',t:'무시',onclick:done('dismiss')}),
+      confirmBtn('글 지우기','d',done('delete')),
+      (x.target&&can('members'))?confirmBtn('지우고 10분 타임아웃','d',done('timeout')):null));
+    pg.appendChild(c)});
+  m.appendChild(pg)}
+function automodCard(){
+  var a=S.automod;if(!a||a.sid!==S.cur.id)return null;
+  var opts=function(base,v,lab){var l=base.slice();if(!l.some(function(o){return o[0]===v}))l.push([v,lab(v)]);return l.sort(function(p,q){return p[0]-q[0]})};
+  var mxo=opts([[0,'끔'],[1,'1명'],[3,'3명'],[5,'5명'],[10,'10명']],a.max_mentions,function(v){return v+'명'}),spo=opts([[0,'끔'],[3,'10초에 3개'],[5,'10초에 5개'],[10,'10초에 10개']],a.spam_n,function(v){return '10초에 '+v+'개'});
+  var f=h('form',{c:'card',onsubmit:function(e){e.preventDefault();var ws=f.elements.w.value.split(/[\n,]+/).map(function(x){return x.trim()}).filter(Boolean);
+    act(async function(){await rpc('ptt_set_automod',{sid:S.cur.id,senabled:f.elements.on.checked,swords:ws,slinks:f.elements.ln.checked,smax:+f.elements.mx.value||0,sspam:+f.elements.sp.value||0});await loadAutomod();renderMain();note('저장했어요')})}},
+    h('h3',{t:'자동 관리'}),h('p',{t:'규칙에 걸리는 글은 올라가지 않고, 쓴 사람에게 이유가 보여요. 글 지우기 권한이 있는 사람과 관리자는 걸리지 않아요. 웹훅 글은 검사하지 않아요.'}),
+    h('label',null,h('input',{type:'checkbox',name:'on',checked:a.enabled}),' 켜기'),
+    h('textarea',{name:'w',rows:'3',maxlength:'1500',placeholder:'금지 단어 (쉼표나 줄바꿈으로 나눠요, 50개까지. 대소문자 구분 없이 글 어디에 들어 있어도 걸려요)','aria-label':'금지 단어',v:a.words.join('\n')}),
+    h('label',null,h('input',{type:'checkbox',name:'ln',checked:a.links}),' 링크 막기'),
+    h('label',null,'멘션 한도 ',h('select',{name:'mx'},mxo.map(function(o){return h('option',{value:String(o[0]),t:o[1],selected:o[0]===a.max_mentions})}))),
+    h('label',null,'도배 막기 ',h('select',{name:'sp'},spo.map(function(o){return h('option',{value:String(o[0]),t:o[1],selected:o[0]===a.spam_n})}))),
+    h('div',{c:'row'},h('button',{c:'btn p',t:'저장'})));
+  return f}
+function reportsCard(){return h('div',{c:'card'},h('h3',{t:'신고함'}),h('p',{t:'멤버가 신고한 글을 확인하고 무시하거나 지울 수 있어요.'}),h('div',{c:'row'},h('button',{c:'btn',t:'신고함 열기'+(S.rptN?' ('+S.rptN+')':''),onclick:function(){S.view='reports';S.rpts=[];renderMain();loadReports()}})))}
 function aclCard(c){
   var rows=S.acl.filter(function(a){return a.channel_id===c.id}),box=h('div',{c:'card'},h('h3',{t:'접근과 글쓰기'}));
   box.appendChild(h('p',{t:c.private?'비공개 채널이에요. 아래 목록의 역할·사람(과 관리자)만 볼 수 있고, "글쓰기 가능"인 대상만 쓸 수 있어요.':c.write_role==='admin'?'공지 채널이에요. 아래 목록에서 "글쓰기 가능"인 대상은 관리자가 아니어도 쓸 수 있어요.':'공개 채널이에요. 아래 목록에 "보기만"으로 넣은 역할·사람은 글을 쓸 수 없어요.'}));
@@ -513,6 +553,8 @@ function viewServer(m){
   if(sr.length){var rc=h('div',{c:'card'},h('h3',{t:'내 역할 고르기'}),h('p',{t:'눌러서 켜고 끌 수 있는 역할이에요.'}));var rw=h('div',{c:'row'});
     sr.forEach(function(r){var on=(S.mr[me.id]||[]).indexOf(r.id)>=0;rw.appendChild(h('button',{c:'btn'+(on?' p':''),s:'border-left:6px solid '+r.color,t:(on?'✓ ':'')+r.name,onclick:function(){act(async function(){await rpc('ptt_assign_role',{sid:sid,uid:me.id,rid:r.id,v:!on});await loadRoles();renderMembers();renderMain()})}}))});rc.appendChild(rw);pg.appendChild(rc)}
   if(isAdmin()){pg.appendChild(infoCard());pg.appendChild(artCard());pg.appendChild(rolesCard())}
+  if(can('messages'))pg.appendChild(reportsCard());
+  if(isAdmin()){var amc=automodCard();if(amc)pg.appendChild(amc)}
   if(can('audit'))pg.appendChild(h('div',{c:'card'},h('h3',{t:'감사 로그'}),h('p',{t:'누가 무엇을 바꿨는지 최근 기록을 볼 수 있어요. 서버마다 최근 1000건만 남아요.'}),h('div',{c:'row'},h('button',{c:'btn',t:'감사 로그 열기',onclick:function(){S.view='audit';S.audit=[];renderMain();loadAudit()}}))));
   if(can('emojis')){pg.appendChild(mediaCard('emoji'));pg.appendChild(mediaCard('sticker'))}
   var dc=h('div',{c:'card'},h('h3',{t:myRole()==='owner'?'서버 삭제':'서버 나가기'}));
@@ -707,6 +749,8 @@ function msgEl(m){
       else body.appendChild(h('a',{c:'fl',href:fu,target:'_blank',rel:'noopener noreferrer',download:fl.n},'📄 '+fl.n+' · '+fsize(fl.s)))})}
   if(S.fwd===m.id){var fsel=h('select',{'aria-label':'전달할 채널'},S.chans.map(function(c){return h('option',{value:c.id,t:'# '+c.name,selected:S.ch&&c.id===S.ch.id})}));
     body.appendChild(h('div',{c:'row',s:'margin-top:6px'},fsel,h('button',{c:'btn p',t:'전달',onclick:function(){act(async function(){await rpc('ptt_forward',{mid:m.id,cid:fsel.value});S.fwd=null;repaint(m.id);note('전달했어요')})}}),h('button',{c:'btn',t:'취소',onclick:function(){S.fwd=null;repaint(m.id)}})))}
+  if(S.rpt===m.id){var rsel=h('select',{'aria-label':'신고 이유'},Object.keys(RSN).map(function(k){return h('option',{value:k,t:RSN[k]})})),rn=h('input',{type:'text',maxlength:'200',placeholder:'자세한 내용 (선택)','aria-label':'신고 내용'});
+    body.appendChild(h('div',{c:'row',s:'margin-top:6px'},rsel,rn,h('button',{c:'btn p',t:'신고',onclick:function(){act(async function(){await rpc('ptt_report',{mid:m.id,sreason:rsel.value,snote:rn.value});S.rpt=null;repaint(m.id);note('신고했어요. 관리자가 확인해요')})}}),h('button',{c:'btn',t:'취소',onclick:function(){S.rpt=null;repaint(m.id)}})))}
   var rs=S.reacts[m.id]||[];if(rs.length){var g={};rs.forEach(function(x){(g[x.emoji]=g[x.emoji]||[]).push(x.user_id)});var rc=h('div',{c:'rcs'});
     Object.keys(g).forEach(function(e){var on=g[e].indexOf(me.id)>=0;rc.appendChild(h('button',{c:'rc'+(on?' me':''),title:g[e].map(nameOf).join(', '),onclick:function(ev){ev.stopPropagation();act(function(){return rpc('ptt_react',{mid:m.id,emo:e})})}},emoNode(e),' '+g[e].length))});body.appendChild(rc)}
   var acts=h('div',{c:'acts'});
@@ -715,6 +759,7 @@ function msgEl(m){
   acts.appendChild(h('button',{t:'답장',onclick:function(ev){ev.stopPropagation();S.reply=m;S.sel=null;renderMain();var i=$('inp');i&&i.focus()}}));
   acts.appendChild(h('button',{t:'링크','aria-label':'글 링크 복사',onclick:function(ev){ev.stopPropagation();copyText(location.origin+'/?go='+S.cur.id+'~'+m.channel_id+'~'+m.id)}}));
   if(m.kind==='sticker'||(m.kind==='text'&&m.body))acts.appendChild(h('button',{t:'전달',onclick:function(ev){ev.stopPropagation();S.fwd=S.fwd===m.id?null:m.id;repaint(m.id)}}));
+  if(!mine||bot)acts.appendChild(h('button',{t:'신고','aria-label':'이 글 신고',onclick:function(ev){ev.stopPropagation();S.rpt=S.rpt===m.id?null:m.id;repaint(m.id)}}));
   if(mine&&m.kind==='text'&&!bot)acts.appendChild(h('button',{t:'수정',onclick:function(ev){ev.stopPropagation();S.editing=m.id;repaint(m.id)}}));
   if(can('pins'))acts.appendChild(h('button',{t:m.pinned?'고정 해제':'고정',onclick:function(ev){ev.stopPropagation();act(function(){return rpc('ptt_pin',{mid:m.id,v:!m.pinned})})}}));
   if(mine||can('messages'))acts.appendChild(confirmBtn('삭제','',function(){act(async function(){dropFile(await rpc('ptt_delete_msg',{mid:m.id}));(m.files||[]).forEach(function(fl){dropFile(fl.p)})})}));
