@@ -265,7 +265,7 @@ function showTyping(){var e=$('typ');if(!e)return;var now=Date.now(),l=[];for(va
 function render(){$('app').dataset.pane=S.pane;renderRail();renderChans();renderMain();renderMembers()}
 function setPane(p){S.pane=p;$('app').dataset.pane=p}
 function renderRail(){
-  var r=clr($('rail')),home=h('button',{c:'logo',t:'P','aria-label':'홈',onclick:function(){S.view='home';S.disc=null;S.pane='chat';render()}});r.appendChild(home);r.appendChild(h('hr'));
+  var r=clr($('rail')),home=h('button',{c:'logo','aria-label':'홈',onclick:function(){S.view='home';S.disc=null;S.pane='chat';render()}});home.appendChild(h('img',{src:'logo.svg',alt:'Patatas',width:48,height:48}));r.appendChild(home);r.appendChild(h('hr'));
   S.servers.forEach(function(s){var un=serverUnread(s.id),on=S.cur&&S.cur.id===s.id;
     r.appendChild(h('button',{c:'sv'+(on?' on':''),s:'background:'+s.color,title:s.name,'aria-label':s.name,onclick:function(){S.pane='list';openServer(s.id)}},s.icon_path?h('img',{src:pubUrl(s.icon_path),alt:''}):s.name.charAt(0).toUpperCase(),
       !on&&(un.m||un.u)?h('span',{c:'bd',t:un.m?String(Math.min(un.m,99)):'•'}):null))});
@@ -306,7 +306,7 @@ function renderMain(){
 }
 function renderMain0(){
   var m=clr($('main'));m.appendChild(h('div',{id:'note',style:'display:none'}));
-  if(!me){m.appendChild(head(h('span',{c:'t',t:'Patatas'})));m.appendChild(h('div',{c:'login'},h('h2',{t:'Patatas'}),h('p',{t:'Frenchfries777 계정으로 로그인하면 서버를 만들고 대화할 수 있어요.',s:'color:var(--mu);margin:0'}),h('button',{c:'btn p',t:'로그인 / 회원가입',onclick:function(){FFAuth.openLogin('in')}})));return}
+  if(!me){m.appendChild(head(h('span',{c:'t',t:'Patatas'})));m.appendChild(h('div',{c:'login'},h('img',{src:'logo.svg',alt:'',width:72,height:72,s:'border-radius:20px;margin-bottom:10px'}),h('h2',{t:'Patatas'}),h('p',{t:'Frenchfries777 계정으로 로그인하면 서버를 만들고 대화할 수 있어요.',s:'color:var(--mu);margin:0'}),h('button',{c:'btn p',t:'로그인 / 회원가입',onclick:function(){FFAuth.openLogin('in')}})));return}
   var v=S.view;if(v==='chat'&&(!S.cur||!S.ch))v=S.cur?'chat':'home';
   if(v==='home')return viewHome(m);if(v==='join')return viewJoin(m);if(v==='invite')return viewInvite(m);if(v==='server')return viewServer(m);if(v==='chset')return viewChset(m);
   if(v==='events')return viewEvents(m);if(v==='rules')return viewRules(m);if(v==='audit')return viewAudit(m);if(v==='search')return viewSearch(m);if(v==='pins')return viewPins(m);
