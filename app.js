@@ -6,11 +6,11 @@ var EMOJI=['👍','❤️','😂','😮','😢','🎉','🥔','🔥'];
 var ERR={'too many servers':'만들 수 있는 서버는 5개까지예요','too many joined':'참여할 수 있는 서버는 20개까지예요','full':'서버가 가득 찼어요 (500명)','channels':'채널은 20개까지예요',
  'invalid':'만료됐거나 막힌 초대예요','banned':'이 서버에서 차단됐어요','perm':'권한이 없어요','last channel':'마지막 채널은 지울 수 없어요','invites':'켜 둘 수 있는 초대 링크는 10개까지예요',
  'muted':'지금은 글을 쓸 수 없어요 (타임아웃)','readonly':'이 채널에는 글을 쓸 수 없어요','roles':'역할은 서버마다 15개, 한 사람에게 5개까지예요','perms':'권한 값이 잘못됐어요','rules':'규칙에 먼저 동의해 주세요','desc':'공개하려면 서버 소개를 적어 주세요','fwdimg':'사진만 있는 글은 전달할 수 없어요','poll':'투표는 질문 1개와 선택지 2개 이상이 필요해요','closed':'이미 끝난 투표예요','events':'이벤트는 50개까지예요','event':'이벤트 이름과 시작 시간을 확인해 주세요 (끝 시간은 시작 뒤여야 해요)','hooks':'웹훅은 서버마다 10개까지예요','mutes':'알림 설정은 200개까지예요','slow':'천천히 모드예요. 잠시 뒤에 다시 보내 주세요','owner':'서버 주인은 나갈 수 없어요. 주인을 넘기거나 서버를 지워 주세요',
- 'row-level security':'올릴 권한이 없거나 저장 용량이 가득 찼어요','dup':'같은 이름이 이미 있어요','emojis':'이모티콘은 50개까지예요','stickers':'스티커는 20개까지예요','path':'사진 경로가 잘못됐어요','exceeded':'사진이 너무 커요 (2MB까지)','mime':'쓸 수 없는 사진 형식이에요','img':'사진을 읽지 못했어요','name':'이름을 입력해 주세요','body':'글은 1~2000자예요','pins':'고정은 채널마다 50개까지예요','reacts':'반응은 글마다 20종류까지예요','login':'로그인이 필요해요','channel':'채널을 찾을 수 없어요','thread':'이 글에는 스레드를 만들 수 없어요','archived':'보관된 스레드예요','forum':'포럼 채널에는 "새 글 쓰기"로 올려 주세요','tag':'없는 태그예요','notempty':'글이 있는 채널은 포럼으로 바꿀 수 없어요','tags':'태그는 10개까지예요','notice':'공지 채널(관리자만 글쓰기, 비공개 아님)만 구독을 열 수 있어요','follow':'구독할 수 없는 채널이에요','follows':'구독은 서버마다 20개까지예요','when':'예약은 20초 뒤부터 30일 안으로 정해 주세요','sched':'예약은 20개까지예요','marks':'저장한 글은 200개까지예요','blocks':'차단은 200명까지예요','blocked':'서로 차단한 사이라 보낼 수 없어요','dmno':'같은 서버에 있거나 친구인 사람에게만 쪽지를 보낼 수 있어요','dms':'쪽지 대화는 100개까지예요','group':'그룹 쪽지는 나를 뺀 2~9명으로 만들어 주세요'};
+ 'row-level security':'올릴 권한이 없거나 저장 용량이 가득 찼어요','dup':'같은 이름이 이미 있어요','emojis':'이모티콘은 50개까지예요','stickers':'스티커는 20개까지예요','path':'사진 경로가 잘못됐어요','exceeded':'사진이 너무 커요 (2MB까지)','mime':'쓸 수 없는 사진 형식이에요','img':'사진을 읽지 못했어요','name':'이름을 입력해 주세요','body':'글은 1~2000자예요','pins':'고정은 채널마다 50개까지예요','reacts':'반응은 글마다 20종류까지예요','login':'로그인이 필요해요','locked':'서버가 긴급 잠금 중이라 지금은 글을 쓸 수 없어요','newbie':'들어온 지 얼마 안 돼서 아직 글을 쓸 수 없어요','sealed':'지금은 이 서버가 잠겨 있어 들어갈 수 없어요','purge':'정리할 조건을 하나 이상 골라 주세요','templates':'템플릿은 10개까지 저장할 수 있어요','channel':'채널을 찾을 수 없어요','thread':'이 글에는 스레드를 만들 수 없어요','archived':'보관된 스레드예요','forum':'포럼 채널에는 "새 글 쓰기"로 올려 주세요','tag':'없는 태그예요','notempty':'글이 있는 채널은 포럼으로 바꿀 수 없어요','tags':'태그는 10개까지예요','notice':'공지 채널(관리자만 글쓰기, 비공개 아님)만 구독을 열 수 있어요','follow':'구독할 수 없는 채널이에요','follows':'구독은 서버마다 20개까지예요','when':'예약은 20초 뒤부터 30일 안으로 정해 주세요','sched':'예약은 20개까지예요','marks':'저장한 글은 200개까지예요','blocks':'차단은 200명까지예요','blocked':'서로 차단한 사이라 보낼 수 없어요','dmno':'같은 서버에 있거나 친구인 사람에게만 쪽지를 보낼 수 있어요','dms':'쪽지 대화는 100개까지예요','group':'그룹 쪽지는 나를 뺀 2~9명으로 만들어 주세요'};
 
 var sb, me=null, S={servers:[],cur:null,chans:[],members:[],ch:null,msgs:[],reacts:{},refs:{},unread:{},lastRead:0,view:'chat',pane:'list',
   online:{},typing:{},names:{},hasMore:false,detached:false,reply:null,editing:null,focus:null,pendJoin:null,joinInfo:null,sel:null,q:'',found:[],pinsList:[],invites:[],bans:[],loaded:false,emojis:[],stickers:[],att:null,tray:false,trayTab:'emoji',roles:[],mr:{},acl:[],audit:[],prof:{},disc:null,fwd:null,pendGo:null,goFail:false,atts:[],polls:{},pollIx:{},pollForm:false,events:[],rsvp:[],hooks:[],newHook:null,mutes:{},myRoles:{},prev:{},ogOff:false,threads:{},blocks:{},marks:{},unb:{},dms:[],dm:null,dmMsgs:[],dmMode:false,thr:null,ttl:0,holdRead:null,tmrTray:false,friends:[]};
-var X=null;
+var X=null,F=null;
 var MX={all:null,rx:null,names:[]};
 var rtMe=null, rtSrv=null, nodes={}, noteT=0, tmrRead=0, typeSent=0, tm={};
 function later(k,fn,ms){clearTimeout(tm[k]);tm[k]=setTimeout(fn,ms||150)}
@@ -42,7 +42,7 @@ async function upload(blob,kind,xext,xct){
   var path=S.cur.id+'/'+kind+'/'+uuid()+'.'+ext,r=await sb.storage.from('ptt').upload(path,blob,{contentType:xct||blob.type,upsert:false,cacheControl:'31536000'});
   if(r.error)throw r.error;return path}
 function dropFile(path){if(path)try{sb.storage.from('ptt').remove([path]).then(function(){},function(){})}catch(e){}}
-async function purgeFiles(sid){try{for(var k of ['emoji','sticker','img','icon','banner','file']){for(var i=0;i<5;i++){var r=await sb.storage.from('ptt').list(sid+'/'+k,{limit:1000});var l=(r.data||[]).map(function(f){return sid+'/'+k+'/'+f.name});if(!l.length)break;await sb.storage.from('ptt').remove(l)}}}catch(e){}}
+async function purgeFiles(sid){try{for(var k of ['emoji','sticker','img','icon','banner','file','avatar']){for(var i=0;i<5;i++){var r=await sb.storage.from('ptt').list(sid+'/'+k,{limit:1000});var l=(r.data||[]).map(function(f){return sid+'/'+k+'/'+f.name});if(!l.length)break;await sb.storage.from('ptt').remove(l)}}}catch(e){}}
 async function loadRoles(){var id=S.cur.id,a=await Promise.all([sb.from('ptt_roles').select('*').eq('server_id',id).order('pos'),sb.from('ptt_member_roles').select('user_id,role_id').eq('server_id',id)]);
   S.roles=a[0].data||[];S.mr={};(a[1].data||[]).forEach(function(x){(S.mr[x.user_id]=S.mr[x.user_id]||[]).push(x.role_id)});S.myRoles[id]=(S.mr[me.id]||[]).slice()}
 async function loadMyRoles(){var r=await sb.from('ptt_member_roles').select('server_id,role_id').eq('user_id',me.id);S.myRoles={};(r.data||[]).forEach(function(x){(S.myRoles[x.server_id]=S.myRoles[x.server_id]||[]).push(x.role_id)})}
@@ -84,12 +84,12 @@ function myStatus(){return (S.prof[me&&me.id]||{}).status||'online'}
 function statusOf(u){if(me&&u===me.id)return myStatus()==='invisible'?'':myStatus();return S.online[u]||''}
 function myPresence(){if(!rtSrv)return;try{var st=myStatus();if(st==='invisible')rtSrv.untrack();else rtSrv.track({u:me.id,st:st})}catch(e){}}
 async function loadProfiles(ids){ids=ids.filter(function(v,i,a){return v&&a.indexOf(v)===i});if(!ids.length)return;var r=await sb.from('ptt_profiles').select('*').in('user_id',ids);(r.data||[]).forEach(function(x){S.prof[x.user_id]=x})}
-function needsAgree(){var mm=me&&memberOf(me.id);return !!(S.cur&&S.cur.require_rules&&myRole()==='member'&&mm&&!mm.agreed_at)}
+function needsAgree(){var mm=me&&memberOf(me.id);return !!(S.cur&&S.cur.require_rules&&myRole()==='member'&&mm&&(!mm.agreed_at||(S.cur.rules_at&&new Date(mm.agreed_at)<new Date(S.cur.rules_at))))}
 function copyText(t){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){note('링크를 복사했어요')},function(){note('복사하지 못했어요. 직접 선택해 복사해 주세요')});else note('복사하지 못했어요. 직접 선택해 복사해 주세요')}
 function memberOf(u){for(var i=0;i<S.members.length;i++)if(S.members[i].user_id===u)return S.members[i];return null}
 function nameOf(u){var m=memberOf(u),p=S.names[u];return (m&&m.nick)||(p&&(p.display_name||p.username))||'알 수 없음'}
 function userOf(u){var p=S.names[u];return p&&p.username||''}
-function avatar(u,cls){var n=nameOf(u);return h('div',{c:'av '+(cls||''),s:'background:'+colorOf(u)},n.charAt(0).toUpperCase())}
+function avatar(u,cls){var n=nameOf(u),m=memberOf(u),ap=m&&m.avatar_path;return h('div',{c:'av '+(cls||''),s:'background:'+colorOf(u)},ap?h('img',{src:pubUrl(ap),alt:'',s:'width:100%;height:100%;object-fit:cover;border-radius:50%'}):n.charAt(0).toUpperCase())}
 function confirmBtn(label,cls,fn){var b=h('button',{c:'btn '+(cls||''),t:label}),t=0;b.onclick=function(){if(!b.dataset.arm){b.dataset.arm='1';b.textContent='한 번 더 누르면 실행';t=setTimeout(function(){delete b.dataset.arm;b.textContent=label},4000)}else{clearTimeout(t);fn()}};return b}
 async function loadNames(ids){var need=ids.filter(function(i){return i&&!S.names[i]});need=need.filter(function(v,i,a){return a.indexOf(v)===i});if(!need.length)return;
   var r=await sb.from('profiles').select('id,username,display_name').in('id',need);(r.data||[]).forEach(function(p){S.names[p.id]=p});need.forEach(function(i){if(!S.names[i])S.names[i]={id:i}})}
@@ -125,8 +125,8 @@ async function boot(){
 }
 async function start(){
   S.loaded=false;unsub();
-  if(!me){S.servers=[];S.cur=null;S.dmMode=false;X.stop();render();return}
-  await loadServers();await loadProfiles([me.id]);await Promise.all([loadMutes(),loadMyRoles()]);await loadUnread();subMe();await X.start();
+  if(!me){S.servers=[];S.cur=null;S.dmMode=false;X.stop();F.stop();render();return}
+  await loadServers();await loadProfiles([me.id]);await Promise.all([loadMutes(),loadMyRoles()]);await loadUnread();subMe();await X.start();await F.start();
   if(S.pendJoin){await showJoin(S.pendJoin);S.pendJoin=null;S.loaded=true;render();return}
   if(S.pendGo){var g=S.pendGo;S.pendGo=null;if(S.servers.some(function(x){return x.id===g[0]})){S.loaded=true;await openServer(g[0],g[1]);await openChan(g[1],g[2],true);return}S.goFail=true}
   var last=lsGet('ptt_last'),s=S.servers.filter(function(x){return x.id===last})[0]||S.servers[0];
@@ -134,7 +134,7 @@ async function start(){
   if(S.goFail){S.goFail=false;note('이 서버에 참여해야 글 링크를 열 수 있어요')}
 }
 async function loadServers(){
-  var r=await sb.from('ptt_members').select('server_id,role,joined_at,ptt_servers(id,name,color,owner_id,icon_path,banner_path,description,welcome,rules,require_rules,is_public)').eq('user_id',me.id).order('joined_at');
+  var r=await sb.from('ptt_members').select('server_id,role,joined_at,ptt_servers(*)').eq('user_id',me.id).order('joined_at');
   S.servers=(r.data||[]).filter(function(x){return x.ptt_servers}).map(function(x){return Object.assign({},x.ptt_servers,{id:x.server_id,role:x.role})});
   if(S.cur){var c=S.servers.filter(function(x){return x.id===S.cur.id})[0];if(c)S.cur=c}
 }
@@ -146,7 +146,7 @@ function title(){var t=0;if(myStatus()!=='dnd')for(var k in S.unread)t+=S.unread
 async function openServer(id,chId){
   var s=S.servers.filter(function(x){return x.id===id})[0];if(!s){S.cur=null;S.view='home';render();return}
   S.cur=s;lsSet('ptt_last',id);S.dmMode=false;S.thr=null;S.view='chat';S.reply=null;S.editing=null;S.online={};S.typing={};
-  var a=await Promise.all([sb.from('ptt_channels').select('*').eq('server_id',id).order('pos'),sb.from('ptt_members').select('user_id,role,nick,muted_until,joined_at,agreed_at').eq('server_id',id)]);
+  var a=await Promise.all([sb.from('ptt_channels').select('*').eq('server_id',id).order('pos'),sb.from('ptt_members').select('*').eq('server_id',id)]);
   S.chans=a[0].data||[];S.members=a[1].data||[];S.roles=[];S.mr={};S.acl=[];await Promise.all([loadRoles(),loadAcl()]);await loadNames(S.members.map(function(m){return m.user_id}));await loadProfiles(S.members.map(function(m){return m.user_id}));await loadMedia(id);S.atts=[];S.pollForm=false;S.tray=false;
   subServer(id);S.rptN=0;S.rpts=[];S.automod=null;S.rpt=null;subReports(id);if(can('messages'))loadRptN();
   var want=chId||lsGet('ptt_ch_'+id),c=S.chans.filter(function(x){return x.id===want})[0]||S.chans[0];
@@ -203,7 +203,7 @@ function subMe(){
    .on('postgres_changes',{event:'INSERT',schema:'public',table:'ptt_members',filter:'user_id=eq.'+me.id},async function(){await loadServers();await loadUnread();render()})
    .on('postgres_changes',{event:'DELETE',schema:'public',table:'ptt_members'},async function(p){if(p.old&&p.old.user_id===me.id)await goneFrom(p.old.server_id)})
    .on('postgres_changes',{event:'DELETE',schema:'public',table:'ptt_servers'},async function(p){if(p.old)await goneFrom(p.old.id)})
-   .on('postgres_changes',{event:'UPDATE',schema:'public',table:'ptt_servers'},async function(){await loadServers();renderRail();renderChans()})
+   .on('postgres_changes',{event:'UPDATE',schema:'public',table:'ptt_servers'},async function(){await loadServers();renderRail();renderChans();if(S.cur&&S.view!=='home'&&S.view!=='server'){if(needsAgree()&&S.view==='chat')S.view='rules';renderMain()}})
    .subscribe();
 }
 async function goneFrom(sid){
@@ -221,7 +221,7 @@ function subServer(id){
    .on('postgres_changes',{event:'INSERT',schema:'public',table:'ptt_reacts',filter:f},function(p){var x=p.new;(S.reacts[x.msg_id]=S.reacts[x.msg_id]||[]).push(x);repaint(x.msg_id)})
    .on('postgres_changes',{event:'DELETE',schema:'public',table:'ptt_reacts'},function(p){var x=p.old,l=S.reacts[x.msg_id];if(!l)return;S.reacts[x.msg_id]=l.filter(function(r){return !(r.user_id===x.user_id&&r.emoji===x.emoji)});repaint(x.msg_id)})
    .on('postgres_changes',{event:'INSERT',schema:'public',table:'ptt_members',filter:f},async function(p){if(S.members.some(function(m){return m.user_id===p.new.user_id}))return;S.members.push(p.new);await loadNames([p.new.user_id]);await loadProfiles([p.new.user_id]);renderMembers()})
-   .on('postgres_changes',{event:'UPDATE',schema:'public',table:'ptt_members',filter:f},function(p){var m=memberOf(p.new.user_id);if(m){m.role=p.new.role;m.nick=p.new.nick;m.muted_until=p.new.muted_until;m.agreed_at=p.new.agreed_at}
+   .on('postgres_changes',{event:'UPDATE',schema:'public',table:'ptt_members',filter:f},function(p){var m=memberOf(p.new.user_id);if(m){m.role=p.new.role;m.nick=p.new.nick;m.muted_until=p.new.muted_until;m.agreed_at=p.new.agreed_at;m.avatar_path=p.new.avatar_path}
       if(p.new.user_id===me.id&&S.cur){S.cur.role=p.new.role;var sv=S.servers.filter(function(x){return x.id===S.cur.id})[0];if(sv)sv.role=p.new.role;render()}else{renderMembers();renderMain()}})
    .on('postgres_changes',{event:'DELETE',schema:'public',table:'ptt_members'},function(p){if(p.old&&S.cur&&p.old.server_id===S.cur.id&&p.old.user_id!==me.id){S.members=S.members.filter(function(m){return m.user_id!==p.old.user_id});renderMembers()}})
    .on('postgres_changes',{event:'INSERT',schema:'public',table:'ptt_channels',filter:f},function(p){if(S.chans.some(function(c){return c.id===p.new.id}))return;S.chans.push(p.new);S.chans.sort(function(a,b){return a.pos-b.pos});S.unread[p.new.id]={s:p.new.server_id,u:0,m:0};renderChans()})
@@ -296,22 +296,22 @@ function renderChans(){
     (S.cur.welcome||S.cur.rules||S.cur.description)?h('button',{c:'lnk',t:'소개','aria-label':'서버 소개와 규칙',onclick:function(){S.view='rules';S.pane='chat';renderMain();setPane('chat')}}):null,
     can('invites')?h('button',{c:'lnk',t:'초대',onclick:function(){S.view='invite';S.pane='chat';loadInvites().then(renderMain);renderMain();setPane('chat')}}):null,
     (can('messages')&&S.rptN)?h('button',{c:'lnk',t:'🚩'+S.rptN,'aria-label':'신고함',onclick:function(){S.view='reports';S.rpts=[];S.pane='chat';renderMain();setPane('chat');loadReports()}}):null,
-    h('button',{c:'lnk',t:'설정','aria-label':'서버 설정',onclick:function(){S.view='server';setPane('chat');Promise.all([can('bans')?loadBans():null,isAdmin()?loadAutomod():null,can('messages')?loadRptN():null]).then(renderMain);renderMain()}})));
+    h('button',{c:'lnk',t:'설정','aria-label':'서버 설정',onclick:function(){S.view='server';setPane('chat');F.loadSettings();Promise.all([can('bans')?loadBans():null,isAdmin()?loadAutomod():null,can('messages')?loadRptN():null]).then(renderMain);renderMain()}})));
   if(S.cur.banner_path)p.appendChild(h('div',{c:'bnr',s:'background-image:url("'+pubUrl(S.cur.banner_path)+'")'}));
   p.appendChild(top);var box=h('div',{c:'chs'}),cats=[];
   S.chans.forEach(function(c){if(cats.indexOf(c.cat)<0)cats.push(c.cat)});
-  cats.forEach(function(k){box.appendChild(h('div',{c:'cat'},h('span',{t:k})));
-    S.chans.filter(function(c){return c.cat===k}).forEach(function(c){var u=S.unread[c.id]||{u:0,m:0},on=S.ch&&S.ch.id===c.id&&S.view!=='home';
-      box.appendChild(h('button',{c:'ch'+(on?' on':'')+(u.u&&!on&&!chMuted(c)?' un':''),onclick:function(){openChan(c.id,null,true)}},h('span',{c:'g',t:c.private?'🔒':c.write_role==='admin'?'📢':'#'}),h('span',{c:'n',t:c.name+(chMuted(c)?' 🔕':'')}),
+  var chanBtn=function(c){var u=S.unread[c.id]||{u:0,m:0},on=S.ch&&S.ch.id===c.id&&S.view!=='home';
+    return h('button',{c:'ch'+(on?' on':'')+(u.u&&!on&&!chMuted(c)?' un':''),onclick:function(){openChan(c.id,null,true)}},h('span',{c:'g',t:c.private?'🔒':c.write_role==='admin'?'📢':'#'}),h('span',{c:'n',t:c.name+(chMuted(c)?' 🔕':'')}),
         u.m&&!on?h('span',{c:'b',t:String(Math.min(u.m,99))}):null,
-        can('channels')?h('span',{c:'g',t:'⚙',role:'button','aria-label':c.name+' 설정',onclick:function(e){e.stopPropagation();S.view='chset';S.sel=c.id;S.newHook=null;setPane('chat');renderMain();loadHooks();X.loadFollows()}}):null))})});
+        can('channels')?h('span',{c:'g',t:'⚙',role:'button','aria-label':c.name+' 설정',onclick:function(e){e.stopPropagation();S.view='chset';S.sel=c.id;S.newHook=null;setPane('chat');renderMain();loadHooks();X.loadFollows()}}):null)};
+  F.chanList(box,chanBtn,cats);
   if(can('channels')){var f=h('form',{s:'display:flex;gap:4px;padding:8px 4px 0',onsubmit:function(e){e.preventDefault();var n=f.n.value.trim(),k=f.k.value.trim();if(!n)return;act(async function(){var id=await rpc('ptt_create_channel',{sid:S.cur.id,cname:n,ccat:k||'대화'});f.n.value='';await refreshChans();openChan(id,null,true)})}},
     h('input',{name:'n',type:'text',placeholder:'새 채널 이름',maxlength:'30','aria-label':'새 채널 이름',s:'flex:1;min-width:0;background:var(--bg4);border:0;border-radius:6px;padding:6px 8px'}),
     h('input',{name:'k',type:'text',placeholder:'분류',maxlength:'20','aria-label':'채널 분류',list:'cats',s:'width:64px;background:var(--bg4);border:0;border-radius:6px;padding:6px 4px'}),
     h('button',{c:'lnk',t:'+','aria-label':'채널 추가'}),h('datalist',{id:'cats'},cats.map(function(k){return h('option',{value:k})})));box.appendChild(f)}
   p.appendChild(box);
   p.appendChild(h('div',{c:'mfoot'},'© 2026 Frenchfries777 CC BY-NC-ND 4.0',h('br'),'Created by Frenchfries777'));
-  p.appendChild(h('div',{c:'me'},h('div',{c:'av s',s:'background:'+colorOf(me.id)},nameOf(me.id).charAt(0).toUpperCase(),statusOf(me.id)?h('span',{c:'on '+statusOf(me.id)}):null),h('div',{c:'nm'},h('b',{t:nameOf(me.id)}),h('i',{t:[{owner:'서버 주인',admin:'관리자',member:'멤버'}[myRole()]||''].concat(rolesOf(me.id).map(function(r){return r.name})).join(' · ')}))));
+  p.appendChild(h('div',{c:'me'},(function(){var a=avatar(me.id,'s');if(statusOf(me.id))a.appendChild(h('span',{c:'on '+statusOf(me.id)}));return a})(),h('div',{c:'nm'},h('b',{t:nameOf(me.id)}),h('i',{t:[{owner:'서버 주인',admin:'관리자',member:'멤버'}[myRole()]||''].concat(rolesOf(me.id).map(function(r){return r.name})).join(' · ')}))));
 }
 async function refreshChans(){var r=await sb.from('ptt_channels').select('*').eq('server_id',S.cur.id).order('pos');S.chans=r.data||[];if(S.ch)S.ch=S.chans.filter(function(c){return c.id===S.ch.id})[0]||null;renderChans()}
 
@@ -341,8 +341,9 @@ function viewHome(m){
     h('div',{c:'row'},h('input',{type:'text',name:'n',maxlength:'30',placeholder:'서버 이름','aria-label':'서버 이름'}),h('button',{c:'btn p',t:'만들기'})),swatches(S.pick||COLORS[0],function(c){S.pick=c}));
   var jf=h('form',{c:'card',onsubmit:function(e){e.preventDefault();var v=jf.c.value.trim(),mm=/join=([A-Za-z0-9]+)/.exec(v),code=mm?mm[1]:v;if(!/^[A-Za-z0-9]{6,20}$/.test(code)){note('초대 링크나 코드를 확인해 주세요');return}showJoin(code).then(renderMain)}},
     h('h3',{t:'초대 링크로 참여'}),h('p',{t:'받은 초대 링크나 코드를 붙여넣어 주세요.'}),h('div',{c:'row'},h('input',{type:'text',name:'c',placeholder:'초대 링크 또는 코드','aria-label':'초대 링크 또는 코드'}),h('button',{c:'btn',t:'확인'})));
-  pg.appendChild(cf);pg.appendChild(jf);pg.appendChild(discoverCard());pg.appendChild(profileCard());pg.appendChild(notifyCard(false));m.appendChild(pg);
+  pg.appendChild(cf);var tc=F.homeCard();if(tc)pg.appendChild(tc);pg.appendChild(jf);pg.appendChild(discoverCard());pg.appendChild(profileCard());pg.appendChild(notifyCard(false));m.appendChild(pg);
   if(S.disc===null){S.disc=[];loadDisc('')}
+  if(!S.f.tplDone)F.loadTpls();
 }
 async function loadDisc(q){try{S.disc=await rpc('ptt_discover',{q:q||'',lim:30})}catch(e){S.disc=[];note(errText(e))}if(S.view==='home')renderMain()}
 function discoverCard(){
@@ -350,7 +351,7 @@ function discoverCard(){
   var f=h('form',{c:'row',onsubmit:function(e){e.preventDefault();loadDisc(f.elements.q.value.trim())}},h('input',{type:'text',name:'q',maxlength:'40',placeholder:'서버 이름·소개 검색','aria-label':'공개 서버 검색'}),h('button',{c:'btn',t:'찾기'}));c.appendChild(f);
   (S.disc||[]).forEach(function(x){c.appendChild(h('div',{c:'li'},h('div',{c:'av s',s:'background:'+x.color+';overflow:hidden'},x.icon_path?h('img',{src:pubUrl(x.icon_path),alt:'',s:'width:100%;height:100%;object-fit:cover'}):x.name.charAt(0).toUpperCase()),
     h('span',{c:'sp'},h('b',{t:x.name}),h('br'),h('small',{t:'멤버 '+x.members+'명 · '+(x.description||'')})),
-    x.joined?h('button',{c:'btn',t:'열기',onclick:function(){S.pane='list';openServer(x.id)}}):h('button',{c:'btn p',t:'참여',onclick:function(){act(async function(){var id=await rpc('ptt_join_public',{sid:x.id});await loadServers();await loadUnread();await openServer(id)})}})))});
+    x.joined?h('button',{c:'btn',t:'열기',onclick:function(){S.pane='list';openServer(x.id)}}):h('button',{c:'btn p',t:'참여',onclick:function(){act(async function(){var id=await rpc('ptt_join_public',{sid:x.id});if(!F.joined(id)){return}await loadServers();await loadUnread();await openServer(id)})}})))});
   if(S.disc&&!S.disc.length)c.appendChild(h('p',{t:'공개된 서버가 아직 없어요.'}));return c}
 function profileCard(){
   var pr=S.prof[me.id]||{status:'online',status_msg:'',bio:''};
@@ -368,7 +369,9 @@ function viewJoin(m){
   if(!i.valid||i.banned){c.appendChild(h('h3',{t:i.banned?'이 서버에서 차단됐어요':'쓸 수 없는 초대예요'}));c.appendChild(h('p',{t:i.banned?'참여할 수 없어요.':'만료됐거나 막힌 초대예요. 보낸 사람에게 새 링크를 부탁해 주세요.'}))}
   else if(i.joined){c.appendChild(h('h3',{t:'이미 참여한 서버예요'}));c.appendChild(h('button',{c:'btn p',t:'서버 열기',onclick:function(){openServer(i.server_id)}}))}
   else{c.appendChild(h('h3',{t:'"'+i.name+'" 서버에 초대받았어요'}));c.appendChild(h('p',{t:'멤버 '+i.members+'명'}));
-    c.appendChild(h('button',{c:'btn p',t:'참여하기',onclick:function(){act(async function(){var id=await rpc('ptt_join',{icode:i.code});await loadServers();await loadUnread();await openServer(id)})}}))}
+    if(i.locked)c.appendChild(h('p',{t:'🔒 지금은 이 서버가 잠겨 있어 들어갈 수 없어요.'}));
+    else if(i.pending)c.appendChild(h('p',{t:'⏳ 가입 신청을 보냈어요. 관리자가 승인하면 들어갈 수 있어요.'}));
+    else c.appendChild(h('button',{c:'btn p',t:i.approval?'가입 신청하기':'참여하기',onclick:function(){act(async function(){var id=await rpc('ptt_join',{icode:i.code});if(!F.joined(id,i)){renderMain();return}await loadServers();await loadUnread();await openServer(id)})}}))}
   pg.appendChild(c);m.appendChild(pg);
 }
 async function loadInvites(){var r=await sb.from('ptt_invites').select('*').eq('server_id',S.cur.id).order('created_at',{ascending:false});S.invites=r.data||[]}
@@ -564,6 +567,7 @@ function viewServer(m){
   if(sr.length){var rc=h('div',{c:'card'},h('h3',{t:'내 역할 고르기'}),h('p',{t:'눌러서 켜고 끌 수 있는 역할이에요.'}));var rw=h('div',{c:'row'});
     sr.forEach(function(r){var on=(S.mr[me.id]||[]).indexOf(r.id)>=0;rw.appendChild(h('button',{c:'btn'+(on?' p':''),s:'border-left:6px solid '+r.color,t:(on?'✓ ':'')+r.name,onclick:function(){act(async function(){await rpc('ptt_assign_role',{sid:sid,uid:me.id,rid:r.id,v:!on});await loadRoles();renderMembers();renderMain()})}}))});rc.appendChild(rw);pg.appendChild(rc)}
   if(isAdmin()){pg.appendChild(infoCard());pg.appendChild(artCard());pg.appendChild(rolesCard())}
+  F.settingsCards(pg);
   if(can('messages'))pg.appendChild(reportsCard());
   if(isAdmin()){var amc=automodCard();if(amc)pg.appendChild(amc)}
   if(can('audit'))pg.appendChild(h('div',{c:'card'},h('h3',{t:'감사 로그'}),h('p',{t:'누가 무엇을 바꿨는지 최근 기록을 볼 수 있어요. 서버마다 최근 1000건만 남아요.'}),h('div',{c:'row'},h('button',{c:'btn',t:'감사 로그 열기',onclick:function(){S.view='audit';S.audit=[];renderMain();loadAudit()}}))));
@@ -631,6 +635,7 @@ function viewChat(m){
     h('button',{c:'lnk',t:'📌','aria-label':'고정한 글',onclick:function(){S.view='pins';S.pinsList=[];loadPins();renderMain()}}),
     h('form',{onsubmit:function(e){e.preventDefault();doSearch(e.target.q.value.trim())}},h('input',{name:'q',type:'search',placeholder:'검색',title:'예: 감자 from:mina in:일반 has:image after:2026-12-01','aria-label':'서버 안 글 검색',v:S.q})),
     h('button',{c:'lnk mbtn',t:'멤버','aria-label':'멤버 목록',onclick:function(){setPane('members')}})));
+  var bn=F.banner();if(bn)m.appendChild(bn);
   var box=h('div',{c:'msgs',id:'msgs'});nodes={};
   if(S.hasMore)box.appendChild(h('button',{c:'more',t:'이전 글 더 보기',onclick:olderMsgs}));
   else box.appendChild(h('div',{s:'padding:16px 8px;color:var(--mu)'},h('b',{t:'# '+c.name+' 채널의 시작이에요',s:'display:block;font-size:18px;color:var(--tx)'}),c.topic||''));
@@ -644,10 +649,10 @@ function viewChat(m){
 function nodesReset(){nodes={}}
 function regNode(id,el){nodes[id]=el;return el}
 function composer(m,ro,mu,na,ph){
-  var c=S.ch;
+  var c=S.ch,fb=F.blockReason();if(fb)ro=true;
   var cmp=h('div',{c:'cmp'});
   if(S.reply){var r=S.reply;cmp.appendChild(h('div',{c:'bar'},h('span',{t:'↩ '+nameOf(r.user_id)+': '+(r.body||'[사진]').slice(0,80)}),h('button',{c:'lnk',t:'✕','aria-label':'답장 취소',onclick:function(){S.reply=null;renderMain()}})))}
-  var ta=h('textarea',{id:'inp',rows:'1',maxlength:'2000','aria-label':'메시지 쓰기',placeholder:mu?'타임아웃 중이에요':na?'서버 소개의 규칙에 동의하면 글을 쓸 수 있어요':ro?'이 채널에는 글을 쓸 수 없어요':ph,disabled:ro||mu});
+  var ta=h('textarea',{id:'inp',rows:'1',maxlength:'2000','aria-label':'메시지 쓰기',placeholder:mu?'타임아웃 중이에요':fb?fb:na?'서버 소개의 규칙에 동의하면 글을 쓸 수 있어요':ro?'이 채널에는 글을 쓸 수 없어요':ph,disabled:ro||mu});
   ta.addEventListener('input',function(){ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,140)+'px';ac(ta);var n=Date.now();if(n-typeSent>3000&&rtSrv&&ta.value){typeSent=n;try{rtSrv.send({type:'broadcast',event:'typing',payload:{u:me.id,ch:S.ch.id}})}catch(e){}}});
   ta.addEventListener('keydown',function(e){var a=$('acl');if(a&&a.children.length){if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();var k=[].indexOf.call(a.children,a.querySelector('.on')),n=(k+(e.key==='ArrowDown'?1:-1)+a.children.length)%a.children.length;[].forEach.call(a.children,function(b,i){b.classList.toggle('on',i===n)});return}
       if(e.key==='Enter'||e.key==='Tab'){e.preventDefault();var s=a.querySelector('.on')||a.children[0];s.click();return}if(e.key==='Escape'){a.parentNode.removeChild(a);return}}
@@ -797,12 +802,13 @@ function msgEl(m){
 function renderMembers(){
   var p=clr($('mem'));if(!me||!S.cur||S.dmMode)return;var order=[['owner','서버 주인'],['admin','관리자'],['member','멤버']];
   p.appendChild(h('button',{c:'lnk back',t:'‹ 대화로','aria-label':'대화로',onclick:function(){setPane('chat')}}));
-  order.forEach(function(o){var l=S.members.filter(function(m){return m.role===o[0]});if(!l.length)return;
-    l.sort(function(a,b){return (statusOf(b.user_id)?1:0)-(statusOf(a.user_id)?1:0)||nameOf(a.user_id).localeCompare(nameOf(b.user_id))});
+  if(!S.fOff)F.memberTools(p);
+  order.forEach(function(o){var l=S.members.filter(function(m){return m.role===o[0]});
+    l=F.sortMembers(l);if(!l.length)return;
     var sec=h('div',null,h('h4',{t:o[1]+' — '+l.length}));
     l.forEach(function(m){var on=statusOf(m.user_id),muted=m.muted_until&&new Date(m.muted_until)>new Date();
       sec.appendChild(h('button',{c:'mr'+(on?'':' off'),onclick:function(){S.sel=S.sel===m.user_id?null:m.user_id;renderMembers()}},
-        h('div',{c:'av s',s:'background:'+colorOf(m.user_id)},nameOf(m.user_id).charAt(0).toUpperCase(),on?h('span',{c:'on '+on}):null),h('span',{c:'nm',s:nameClr(m.user_id)?'color:'+nameClr(m.user_id):null,t:nameOf(m.user_id)+(muted?' 🔇':'')})));
+        (function(){var a=avatar(m.user_id,'s');if(on)a.appendChild(h('span',{c:'on '+on}));return a})(),h('span',{c:'nm',s:nameClr(m.user_id)?'color:'+nameClr(m.user_id):null,t:nameOf(m.user_id)+(muted?' 🔇':'')})));
       if(S.sel===m.user_id)sec.appendChild(mact(m))});
     p.appendChild(sec)});
 }
@@ -822,9 +828,10 @@ function mact(m){
   return d;
 }
 
-X=window.PXE({h:h,$:$,clr:clr,S:S,rpc:rpc,act:act,note:note,nameOf:nameOf,userOf:userOf,avatar:avatar,fmt:fmt,confirmBtn:confirmBtn,copyText:copyText,loadNames:loadNames,errText:errText,head:head,setPane:setPane,
+var ctx={h:h,$:$,clr:clr,S:S,rpc:rpc,act:act,note:note,nameOf:nameOf,userOf:userOf,avatar:avatar,fmt:fmt,confirmBtn:confirmBtn,copyText:copyText,loadNames:loadNames,errText:errText,head:head,setPane:setPane,
   render:render,renderMain:renderMain,renderChans:renderChans,renderRail:renderRail,renderMembers:renderMembers,msgEl:msgEl,absorb:absorb,composer:composer,openChan:openChan,openServer:openServer,goTo:goTo,rich:rich,beep:beep,
   canSend:canSend,can:can,isAdmin:isAdmin,myStatus:myStatus,muted:muted,colorOf:colorOf,pubUrl:pubUrl,lsGet:lsGet,lsSet:lsSet,nodesReset:nodesReset,regNode:regNode,repaint:repaint,mentionsIn:mentionsIn,markRead:markRead,loadUnread:loadUnread,
-  refreshChans:refreshChans,sb:function(){return sb},me:function(){return me},nodes:function(){return nodes}});
+  refreshChans:refreshChans,statusOf:statusOf,memberOf:memberOf,myRole:myRole,shrink:shrink,uuid:uuid,dropFile:dropFile,loadRoles:loadRoles,loadServers:loadServers,fsize:fsize,sb:function(){return sb},me:function(){return me},nodes:function(){return nodes}};
+X=window.PXE(ctx);F=window.PXF(ctx);
 boot();
 })();

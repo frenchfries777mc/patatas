@@ -36,7 +36,7 @@ X.memberActs=function(d,u){
 function bodyText(m){var b=m.body||'',p=b.split('|'),t=b,u=p[1];
   if(p[0]==='join'&&u)t='👋 '+nameOf(u)+'님이 들어왔어요';
   else if(p[0]==='leave'&&u)t=nameOf(u)+'님이 나갔어요';
-  else if(p[0]==='welcome'&&u)t='👋 '+nameOf(u)+'님, '+(S.cur&&S.cur.welcome?S.cur.welcome.replace(/\{이름\}/g,nameOf(u)):'환영해요')+'';
+  else if(p[0]==='welcome'&&u)t='👋 '+nameOf(u)+'님, '+(p.slice(2).join('|').replace(/\{이름\}/g,nameOf(u))||'환영해요');
   return {t:t,u:/^(join|leave|welcome)$/.test(p[0])?u:null}}
 X.sysEl=function(m){
   var x=bodyText(m);if(x.u&&!S.names[x.u])P.loadNames([x.u]).then(function(){P.repaint(m.id)});
