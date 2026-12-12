@@ -6,11 +6,11 @@ var EMOJI=['👍','❤️','😂','😮','😢','🎉','🥔','🔥'];
 var ERR={'too many servers':'만들 수 있는 서버는 5개까지예요','too many joined':'참여할 수 있는 서버는 20개까지예요','full':'서버가 가득 찼어요 (500명)','channels':'채널은 20개까지예요',
  'invalid':'만료됐거나 막힌 초대예요','banned':'이 서버에서 차단됐어요','perm':'권한이 없어요','last channel':'마지막 채널은 지울 수 없어요','invites':'켜 둘 수 있는 초대 링크는 10개까지예요',
  'muted':'지금은 글을 쓸 수 없어요 (타임아웃)','readonly':'이 채널에는 글을 쓸 수 없어요','roles':'역할은 서버마다 15개, 한 사람에게 5개까지예요','perms':'권한 값이 잘못됐어요','rules':'규칙에 먼저 동의해 주세요','desc':'공개하려면 서버 소개를 적어 주세요','fwdimg':'사진만 있는 글은 전달할 수 없어요','poll':'투표는 질문 1개와 선택지 2개 이상이 필요해요','closed':'이미 끝난 투표예요','events':'이벤트는 50개까지예요','event':'이벤트 이름과 시작 시간을 확인해 주세요 (끝 시간은 시작 뒤여야 해요)','hooks':'웹훅은 서버마다 10개까지예요','mutes':'알림 설정은 200개까지예요','slow':'천천히 모드예요. 잠시 뒤에 다시 보내 주세요','owner':'서버 주인은 나갈 수 없어요. 주인을 넘기거나 서버를 지워 주세요',
- 'row-level security':'올릴 권한이 없거나 저장 용량이 가득 찼어요','dup':'같은 이름이 이미 있어요','emojis':'이모티콘은 50개까지예요','stickers':'스티커는 20개까지예요','path':'사진 경로가 잘못됐어요','exceeded':'사진이 너무 커요 (2MB까지)','mime':'쓸 수 없는 사진 형식이에요','img':'사진을 읽지 못했어요','name':'이름을 입력해 주세요','body':'글은 1~2000자예요','pins':'고정은 채널마다 50개까지예요','reacts':'반응은 글마다 20종류까지예요','login':'로그인이 필요해요','locked':'서버가 긴급 잠금 중이라 지금은 글을 쓸 수 없어요','newbie':'들어온 지 얼마 안 돼서 아직 글을 쓸 수 없어요','sealed':'지금은 이 서버가 잠겨 있어 들어갈 수 없어요','purge':'정리할 조건을 하나 이상 골라 주세요','templates':'템플릿은 10개까지 저장할 수 있어요','channel':'채널을 찾을 수 없어요','thread':'이 글에는 스레드를 만들 수 없어요','archived':'보관된 스레드예요','forum':'포럼 채널에는 "새 글 쓰기"로 올려 주세요','tag':'없는 태그예요','notempty':'글이 있는 채널은 포럼으로 바꿀 수 없어요','tags':'태그는 10개까지예요','notice':'공지 채널(관리자만 글쓰기, 비공개 아님)만 구독을 열 수 있어요','follow':'구독할 수 없는 채널이에요','follows':'구독은 서버마다 20개까지예요','when':'예약은 20초 뒤부터 30일 안으로 정해 주세요','sched':'예약은 20개까지예요','marks':'저장한 글은 200개까지예요','blocks':'차단은 200명까지예요','blocked':'서로 차단한 사이라 보낼 수 없어요','dmno':'같은 서버에 있거나 친구인 사람에게만 쪽지를 보낼 수 있어요','dms':'쪽지 대화는 100개까지예요','group':'그룹 쪽지는 나를 뺀 2~9명으로 만들어 주세요'};
+ 'row-level security':'올릴 권한이 없거나 저장 용량이 가득 찼어요','dup':'같은 이름이 이미 있어요','emojis':'이모티콘은 50개까지예요','stickers':'스티커는 20개까지예요','path':'사진 경로가 잘못됐어요','exceeded':'사진이 너무 커요 (2MB까지)','mime':'쓸 수 없는 사진 형식이에요','img':'사진을 읽지 못했어요','name':'이름을 입력해 주세요','body':'글은 1~2000자예요','pins':'고정은 채널마다 50개까지예요','reacts':'반응은 글마다 20종류까지예요','login':'로그인이 필요해요','locked':'서버가 긴급 잠금 중이라 지금은 글을 쓸 수 없어요','newbie':'들어온 지 얼마 안 돼서 아직 글을 쓸 수 없어요','sealed':'지금은 이 서버가 잠겨 있어 들어갈 수 없어요','purge':'정리할 조건을 하나 이상 골라 주세요','templates':'템플릿은 10개까지 저장할 수 있어요','owner':'서버 주인이면 먼저 서버를 넘기거나 지워 주세요','push':'알림을 켜지 못했어요. 브라우저 설정을 확인해 주세요','channel':'채널을 찾을 수 없어요','thread':'이 글에는 스레드를 만들 수 없어요','archived':'보관된 스레드예요','forum':'포럼 채널에는 "새 글 쓰기"로 올려 주세요','tag':'없는 태그예요','notempty':'글이 있는 채널은 포럼으로 바꿀 수 없어요','tags':'태그는 10개까지예요','notice':'공지 채널(관리자만 글쓰기, 비공개 아님)만 구독을 열 수 있어요','follow':'구독할 수 없는 채널이에요','follows':'구독은 서버마다 20개까지예요','when':'예약은 20초 뒤부터 30일 안으로 정해 주세요','sched':'예약은 20개까지예요','marks':'저장한 글은 200개까지예요','blocks':'차단은 200명까지예요','blocked':'서로 차단한 사이라 보낼 수 없어요','dmno':'같은 서버에 있거나 친구인 사람에게만 쪽지를 보낼 수 있어요','dms':'쪽지 대화는 100개까지예요','group':'그룹 쪽지는 나를 뺀 2~9명으로 만들어 주세요'};
 
 var sb, me=null, S={servers:[],cur:null,chans:[],members:[],ch:null,msgs:[],reacts:{},refs:{},unread:{},lastRead:0,view:'chat',pane:'list',
   online:{},typing:{},names:{},hasMore:false,detached:false,reply:null,editing:null,focus:null,pendJoin:null,joinInfo:null,sel:null,q:'',found:[],pinsList:[],invites:[],bans:[],loaded:false,emojis:[],stickers:[],att:null,tray:false,trayTab:'emoji',roles:[],mr:{},acl:[],audit:[],prof:{},disc:null,fwd:null,pendGo:null,goFail:false,atts:[],polls:{},pollIx:{},pollForm:false,events:[],rsvp:[],hooks:[],newHook:null,mutes:{},myRoles:{},prev:{},ogOff:false,threads:{},blocks:{},marks:{},unb:{},dms:[],dm:null,dmMsgs:[],dmMode:false,thr:null,ttl:0,holdRead:null,tmrTray:false,friends:[]};
-var X=null,F=null;
+var X=null,F=null,G=null;
 var MX={all:null,rx:null,names:[]};
 var rtMe=null, rtSrv=null, nodes={}, noteT=0, tmrRead=0, typeSent=0, tm={};
 function later(k,fn,ms){clearTimeout(tm[k]);tm[k]=setTimeout(fn,ms||150)}
@@ -126,7 +126,7 @@ async function boot(){
 async function start(){
   S.loaded=false;unsub();
   if(!me){S.servers=[];S.cur=null;S.dmMode=false;X.stop();F.stop();render();return}
-  await loadServers();await loadProfiles([me.id]);await Promise.all([loadMutes(),loadMyRoles()]);await loadUnread();subMe();await X.start();await F.start();
+  await loadServers();await loadProfiles([me.id]);await Promise.all([loadMutes(),loadMyRoles()]);await loadUnread();subMe();await X.start();await F.start();await G.start();
   if(S.pendJoin){await showJoin(S.pendJoin);S.pendJoin=null;S.loaded=true;render();return}
   if(S.pendGo){var g=S.pendGo;S.pendGo=null;if(S.servers.some(function(x){return x.id===g[0]})){S.loaded=true;await openServer(g[0],g[1]);await openChan(g[1],g[2],true);return}S.goFail=true}
   var last=lsGet('ptt_last'),s=S.servers.filter(function(x){return x.id===last})[0]||S.servers[0];
@@ -341,7 +341,7 @@ function viewHome(m){
     h('div',{c:'row'},h('input',{type:'text',name:'n',maxlength:'30',placeholder:'서버 이름','aria-label':'서버 이름'}),h('button',{c:'btn p',t:'만들기'})),swatches(S.pick||COLORS[0],function(c){S.pick=c}));
   var jf=h('form',{c:'card',onsubmit:function(e){e.preventDefault();var v=jf.c.value.trim(),mm=/join=([A-Za-z0-9]+)/.exec(v),code=mm?mm[1]:v;if(!/^[A-Za-z0-9]{6,20}$/.test(code)){note('초대 링크나 코드를 확인해 주세요');return}showJoin(code).then(renderMain)}},
     h('h3',{t:'초대 링크로 참여'}),h('p',{t:'받은 초대 링크나 코드를 붙여넣어 주세요.'}),h('div',{c:'row'},h('input',{type:'text',name:'c',placeholder:'초대 링크 또는 코드','aria-label':'초대 링크 또는 코드'}),h('button',{c:'btn',t:'확인'})));
-  pg.appendChild(cf);var tc=F.homeCard();if(tc)pg.appendChild(tc);pg.appendChild(jf);pg.appendChild(discoverCard());pg.appendChild(profileCard());pg.appendChild(notifyCard(false));m.appendChild(pg);
+  pg.appendChild(cf);var tc=F.homeCard();if(tc)pg.appendChild(tc);pg.appendChild(jf);pg.appendChild(discoverCard());pg.appendChild(profileCard());pg.appendChild(notifyCard(false));pg.appendChild(G.displayCard());var dc2=G.dataCard();if(dc2)pg.appendChild(dc2);m.appendChild(pg);
   if(S.disc===null){S.disc=[];loadDisc('')}
   if(!S.f.tplDone)F.loadTpls();
 }
@@ -458,6 +458,7 @@ function notifyCard(withServer){
   c.appendChild(h('div',{c:'row'},h('label',null,'받을 글 ',lv)));
   c.appendChild(h('label',null,h('input',{type:'checkbox',checked:lsGet('ptt_snd')==='1',onchange:function(e){lsSet('ptt_snd',e.target.checked?'1':'0');if(e.target.checked)beep()}}),' 소리 내기'));
   c.appendChild(h('div',{c:'row'},perm==='granted'?h('span',{t:'브라우저 알림 허용됨',s:'color:var(--mu)'}):perm==='denied'?h('span',{t:'브라우저에서 알림이 막혀 있어요. 주소창의 사이트 설정에서 허용해 주세요.',s:'color:var(--mu)'}):perm==='unsupported'?h('span',{t:'이 브라우저는 알림을 지원하지 않아요.',s:'color:var(--mu)'}):h('button',{c:'btn',t:'브라우저 알림 허용',onclick:function(){Notification.requestPermission().then(function(){renderMain()})}})));
+  c.appendChild(G.pushRow());
   c.appendChild(h('label',null,h('input',{type:'checkbox',checked:lsGet('ptt_prev')!=='0',onchange:function(e){lsSet('ptt_prev',e.target.checked?'1':'0');note(e.target.checked?'새로 열리는 글부터 미리보기가 보여요':'')}}),' 링크 미리보기 보기 (링크한 사이트에 접속해 제목·그림을 가져와요)'));
   if(withServer&&S.cur){c.appendChild(h('h4',{t:S.cur.name+' 서버',s:'margin:6px 0 0'}));c.appendChild(h('div',{c:'row'},h('label',null,'서버 전체 ',muteSel('server',S.cur.id))));
     S.chans.forEach(function(ch){c.appendChild(h('div',{c:'row'},h('label',{s:'min-width:120px'},(ch.private?'🔒 ':'# ')+ch.name),muteSel('channel',ch.id)))})}
@@ -556,7 +557,7 @@ function aclCard(c){
   box.appendChild(f);return box}
 function viewServer(m){
   m.appendChild(head(h('span',{c:'t',t:'서버 설정'}),h('span',{c:'tp',t:S.cur.name})));var pg=h('div',{c:'pg'}),sid=S.cur.id;
-  pg.appendChild(profileCard());pg.appendChild(notifyCard(true));
+  pg.appendChild(profileCard());pg.appendChild(notifyCard(true));pg.appendChild(G.displayCard());
   var nf=h('form',{c:'card',onsubmit:function(e){e.preventDefault();act(async function(){await rpc('ptt_set_nick',{sid:sid,nname:nf.n.value});var me2=memberOf(me.id);if(me2)me2.nick=nf.n.value.trim()||null;note('');renderMembers();renderChans()})}},h('h3',{t:'이 서버에서 쓸 별명'}),
     h('div',{c:'row'},h('input',{type:'text',name:'n',maxlength:'30',v:(memberOf(me.id)||{}).nick||'',placeholder:'비우면 계정 이름','aria-label':'별명'}),h('button',{c:'btn',t:'저장'})));pg.appendChild(nf);
   if(myRole()==='owner'){var pick=S.cur.color,ef=h('form',{c:'card',onsubmit:function(e){e.preventDefault();act(async function(){await rpc('ptt_edit_server',{sid:sid,sname:ef.n.value,scolor:pick});await loadServers();render()})}},h('h3',{t:'서버 이름과 색'}),
@@ -663,6 +664,7 @@ function composer(m,ro,mu,na,ph){
   if(S.tmrTray)cmp.appendChild(X.timerTray(ta));
   var fi=h('input',{type:'file',multiple:true,accept:'image/*,.pdf,.txt,.zip,.mp3,.ogg,.wav,.mp4,.webm,.docx',c:'sr',tabindex:'-1','aria-label':'파일 고르기',onchange:function(){var fl=[].slice.call(fi.files||[]);fi.value='';if(fl.length)attach(fl)}});
   ta.addEventListener('paste',function(e){var its=[].filter.call((e.clipboardData&&e.clipboardData.items)||[],function(x){return x.kind==='file'}).map(function(x){return x.getAsFile()}).filter(Boolean);if(its.length){e.preventDefault();attach(its)}});
+  cmp.appendChild(G.toolbar(ta,ro||mu));
   cmp.appendChild(h('div',{c:'cin'},h('button',{c:'ib',type:'button',t:'📎','aria-label':'파일 붙이기',disabled:ro||mu,onclick:function(){fi.click()}}),h('button',{c:'ib',type:'button',t:'📊','aria-label':'투표 만들기',disabled:ro||mu||S.view==='thread',onclick:function(){S.pollForm=!S.pollForm;renderMain()}}),X.timerBtn(ro||mu),ta,h('button',{c:'ib',type:'button',t:'🙂','aria-label':'이모티콘과 스티커',disabled:ro||mu,onclick:function(){S.tray=!S.tray;renderMain();var i=$('inp');i&&i.focus()}}),fi));
   m.appendChild(cmp);showTyping();
 }
@@ -781,7 +783,7 @@ function msgEl(m){
     body.appendChild(h('div',{c:'row',s:'margin-top:6px'},rsel,rn,h('button',{c:'btn p',t:'신고',onclick:function(){act(async function(){await rpc('ptt_report',{mid:m.id,sreason:rsel.value,snote:rn.value});S.rpt=null;repaint(m.id);note('신고했어요. 관리자가 확인해요')})}}),h('button',{c:'btn',t:'취소',onclick:function(){S.rpt=null;repaint(m.id)}})))}
   var rs=S.reacts[m.id]||[];if(rs.length){var g={};rs.forEach(function(x){(g[x.emoji]=g[x.emoji]||[]).push(x.user_id)});var rc=h('div',{c:'rcs'});
     Object.keys(g).forEach(function(e){var on=g[e].indexOf(me.id)>=0;rc.appendChild(h('button',{c:'rc'+(on?' me':''),title:g[e].map(nameOf).join(', '),onclick:function(ev){ev.stopPropagation();act(function(){return rpc('ptt_react',{mid:m.id,emo:e})})}},emoNode(e),' '+g[e].length))});body.appendChild(rc)}
-  var tl=X.threadLine(m);if(tl)body.appendChild(tl);
+  var tl=X.threadLine(m);if(tl)body.appendChild(tl);var trl=G.trLine(m);if(trl)body.appendChild(trl);
   var acts=h('div',{c:'acts'});
   EMOJI.slice(0,4).forEach(function(e){acts.appendChild(h('button',{t:e,'aria-label':'반응 '+e,onclick:function(ev){ev.stopPropagation();act(function(){return rpc('ptt_react',{mid:m.id,emo:e})})}}))});
   var more=h('button',{t:'＋','aria-label':'반응 더 보기',onclick:function(ev){ev.stopPropagation();more.remove();EMOJI.slice(4).concat(S.emojis.map(function(x){return ':'+x.name+':'})).forEach(function(e){acts.insertBefore(h('button',{title:e,onclick:function(ev2){ev2.stopPropagation();act(function(){return rpc('ptt_react',{mid:m.id,emo:e})})}},emoNode(e)),acts.children[4])})}});acts.appendChild(more);
@@ -791,7 +793,7 @@ function msgEl(m){
   if(!mine||bot)acts.appendChild(h('button',{t:'신고','aria-label':'이 글 신고',onclick:function(ev){ev.stopPropagation();S.rpt=S.rpt===m.id?null:m.id;repaint(m.id)}}));
   if(mine&&m.kind==='text'&&!bot)acts.appendChild(h('button',{t:'수정',onclick:function(ev){ev.stopPropagation();S.editing=m.id;repaint(m.id)}}));
   if(can('pins'))acts.appendChild(h('button',{t:m.pinned?'고정 해제':'고정',onclick:function(ev){ev.stopPropagation();act(function(){return rpc('ptt_pin',{mid:m.id,v:!m.pinned})})}}));
-  X.acts(m,acts);
+  X.acts(m,acts);G.acts(m,acts);
   if(mine||can('messages'))acts.appendChild(confirmBtn('삭제','',function(){act(async function(){dropFile(await rpc('ptt_delete_msg',{mid:m.id}));(m.files||[]).forEach(function(fl){dropFile(fl.p)})})}));
   acts.lastChild&&(acts.lastChild.className='');
   var el=h('div',{c:'msg'+(tome?' mn':''),'data-id':m.id,onclick:function(e){if(e.target.closest('a,button,textarea'))return;el.classList.toggle('sel')}},bot?h('div',{c:'av',s:'background:'+colorOf(m.webhook_id)},m.bot_name.charAt(0).toUpperCase()):avatar(m.user_id),body,acts);
@@ -832,6 +834,6 @@ var ctx={h:h,$:$,clr:clr,S:S,rpc:rpc,act:act,note:note,nameOf:nameOf,userOf:user
   render:render,renderMain:renderMain,renderChans:renderChans,renderRail:renderRail,renderMembers:renderMembers,msgEl:msgEl,absorb:absorb,composer:composer,openChan:openChan,openServer:openServer,goTo:goTo,rich:rich,beep:beep,
   canSend:canSend,can:can,isAdmin:isAdmin,myStatus:myStatus,muted:muted,colorOf:colorOf,pubUrl:pubUrl,lsGet:lsGet,lsSet:lsSet,nodesReset:nodesReset,regNode:regNode,repaint:repaint,mentionsIn:mentionsIn,markRead:markRead,loadUnread:loadUnread,
   refreshChans:refreshChans,statusOf:statusOf,memberOf:memberOf,myRole:myRole,shrink:shrink,uuid:uuid,dropFile:dropFile,loadRoles:loadRoles,loadServers:loadServers,fsize:fsize,sb:function(){return sb},me:function(){return me},nodes:function(){return nodes}};
-X=window.PXE(ctx);F=window.PXF(ctx);
+X=window.PXE(ctx);F=window.PXF(ctx);G=window.PXG(ctx);G.init();
 boot();
 })();
