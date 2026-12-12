@@ -218,3 +218,33 @@ a.fl{display:inline-block;background:var(--bg1);border:1px solid var(--bg4);bord
 .mtl{display:flex;gap:6px;padding:0 6px 8px}
 .mtl input{flex:1;min-width:0;background:var(--bg4);border:0;border-radius:6px;padding:6px 8px}
 .mtl select{background:var(--bg4);border:0;border-radius:6px;padding:6px;color:var(--tx)}
+
+/* G: 테마 · 글자 크기 · 촘촘함 */
+:root[data-th=warm]{--bg0:#1c1410;--bg1:#241a14;--bg2:#2c211a;--bg3:#352920;--bg4:#4a392c;--tx:#f5e9da;--mu:#b9a58f;--ac:#f0a23a}
+:root[data-th=oled]{--bg0:#000;--bg1:#000;--bg2:#0b0a09;--bg3:#100e0c;--bg4:#25211d}
+:root[data-th=light]{--bg0:#e4dbcd;--bg1:#ece5da;--bg2:#f3eee5;--bg3:#faf7f1;--bg4:#e3dacb;--tx:#2a231c;--mu:#6d6254;--ac:#b4690a;--bad:#b3433d;color-scheme:light}
+:root[data-th=light] .btn:hover{background:#d6ccbb}
+:root[data-th=light] a{color:#1d5fa8}
+:root[data-th=light] .bnn.lk{background:#f6d6d4;color:#6b1f1b}
+html[data-fs=s],html[data-fs=s] body{font-size:13px}
+html[data-fs=l],html[data-fs=l] body{font-size:17px}
+html[data-fs=xl],html[data-fs=xl] body{font-size:19px}
+html[data-den=compact] .msg{padding-top:1px;padding-bottom:1px;gap:10px}
+html[data-den=compact] .msg .av{width:28px;height:28px;font-size:13px}
+html[data-den=compact] .ch{padding-top:4px;padding-bottom:4px}
+
+.trl{margin-top:4px;padding:6px 10px;border-left:3px solid var(--ac);background:var(--bg1);border-radius:6px;font-size:14px;white-space:pre-wrap}
+.trl small{display:block;color:var(--mu)}
+.tbar{display:flex;gap:2px;padding:4px 0 4px}
+.ib.sm{width:30px;height:28px;font-size:13px;border-radius:6px}
+.pushrow{display:flex;flex-direction:column;gap:6px;padding:8px 0;border-top:1px solid var(--bg4)}
+
+#lbx{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.88);display:flex;flex-direction:column}
+#lbx .stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:8px;padding:16px}
+#lbx img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;background:var(--bg0)}
+#lbx .nv{flex:0 0 auto;width:44px;height:64px;border:0;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;font-size:30px}
+#lbx .nv:hover{background:rgba(255,255,255,.25)}
+#lbx .bar2{display:flex;align-items:center;justify-content:center;gap:18px;padding:10px 16px calc(14px + env(safe-area-inset-bottom));color:#ddd;font-size:14px}
+#lbx .bar2 a{color:#9cc9f5}
+#lbx .x{border:0;border-radius:8px;background:rgba(255,255,255,.15);color:#fff;padding:6px 12px}
+@media (max-width:820px){#lbx .nv{width:36px;height:52px}}
