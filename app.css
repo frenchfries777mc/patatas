@@ -206,3 +206,15 @@ a.fl{display:inline-block;background:var(--bg1);border:1px solid var(--bg4);bord
 .msg.sys{justify-content:center;text-align:center;color:var(--mu);font-size:14px}
 .msg.sys .bd{flex:0 1 auto}
 .msg.sys .tx{color:var(--mu);white-space:pre-wrap}
+
+.bnns{display:flex;flex-direction:column}
+.bnn{display:flex;align-items:center;gap:8px;padding:7px 16px;background:var(--bg3);border-bottom:1px solid var(--bg4);font-size:14px}
+.bnn span{flex:1;min-width:0;overflow-wrap:anywhere}
+.bnn.lk{background:#4a2b2b;color:#ffd9d9}
+.cat.fold{cursor:pointer;user-select:none}
+.cat.fold:hover{color:var(--tx)}
+.ch.ed{display:flex;align-items:center;gap:4px;padding:4px 8px}
+.ch.ed .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mtl{display:flex;gap:6px;padding:0 6px 8px}
+.mtl input{flex:1;min-width:0;background:var(--bg4);border:0;border-radius:6px;padding:6px 8px}
+.mtl select{background:var(--bg4);border:0;border-radius:6px;padding:6px;color:var(--tx)}
