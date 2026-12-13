@@ -835,7 +835,5 @@ var ctx={h:h,$:$,clr:clr,S:S,rpc:rpc,act:act,note:note,nameOf:nameOf,userOf:user
   canSend:canSend,can:can,isAdmin:isAdmin,myStatus:myStatus,muted:muted,colorOf:colorOf,pubUrl:pubUrl,lsGet:lsGet,lsSet:lsSet,nodesReset:nodesReset,regNode:regNode,repaint:repaint,mentionsIn:mentionsIn,markRead:markRead,loadUnread:loadUnread,
   refreshChans:refreshChans,statusOf:statusOf,memberOf:memberOf,myRole:myRole,shrink:shrink,uuid:uuid,dropFile:dropFile,loadRoles:loadRoles,loadServers:loadServers,fsize:fsize,sb:function(){return sb},me:function(){return me},nodes:function(){return nodes}};
 X=window.PXE(ctx);F=window.PXF(ctx);G=window.PXG(ctx);G.init();
-/* Taloric 질문창에 보여 줄 지금 화면 정보(서버·채널 이름만, 글 내용은 안 보냄) */
-window.PattaCtx=function(){var o={도구:'Patatas'};if(!me)return o;if(S.dmMode){o.화면='쪽지';return o}if(S.cur)o.서버=String(S.cur.name||'').slice(0,60);if(S.ch&&S.view==='chat')o.채널=String(S.ch.name||'').slice(0,60);o.보는곳=({chat:'채널 대화',home:'홈',server:'서버 설정',threads:'스레드',pins:'고정 글',search:'검색',events:'일정',rules:'규칙',invite:'초대',join:'참여'})[S.view]||String(S.view||'');return o};
 boot();
 })();
