@@ -191,7 +191,6 @@ function bulkCard(){
 
 F.settingsCards=function(pg){
   if(S.fOff)return;
-  pg.appendChild(avatarCard());
   if(!P.isAdmin())return;
   [noticeCard(),lockCard(),accessCard(),requestCard(),welcomeCard(),rulesCard(),bulkCard(),templateCard(),statsCard(),storageCard(),purgeCard()].forEach(function(x){pg.appendChild(x)})};
 

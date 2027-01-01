@@ -9,7 +9,7 @@ var ERR={'too many servers':'만들 수 있는 서버는 5개까지예요','too 
  'row-level security':'올릴 권한이 없거나 저장 용량이 가득 찼어요','dup':'같은 이름이 이미 있어요','emojis':'이모티콘은 50개까지예요','stickers':'스티커는 20개까지예요','path':'사진 경로가 잘못됐어요','exceeded':'사진이 너무 커요 (2MB까지)','mime':'쓸 수 없는 사진 형식이에요','img':'사진을 읽지 못했어요','name':'이름을 입력해 주세요','body':'글은 1~2000자예요','pins':'고정은 채널마다 50개까지예요','reacts':'반응은 글마다 20종류까지예요','login':'로그인이 필요해요','locked':'서버가 긴급 잠금 중이라 지금은 글을 쓸 수 없어요','newbie':'들어온 지 얼마 안 돼서 아직 글을 쓸 수 없어요','sealed':'지금은 이 서버가 잠겨 있어 들어갈 수 없어요','purge':'정리할 조건을 하나 이상 골라 주세요','templates':'템플릿은 10개까지 저장할 수 있어요','owner':'서버 주인이면 먼저 서버를 넘기거나 지워 주세요','push':'알림을 켜지 못했어요. 브라우저 설정을 확인해 주세요','channel':'채널을 찾을 수 없어요','thread':'이 글에는 스레드를 만들 수 없어요','archived':'보관된 스레드예요','forum':'포럼 채널에는 "새 글 쓰기"로 올려 주세요','tag':'없는 태그예요','notempty':'글이 있는 채널은 포럼으로 바꿀 수 없어요','tags':'태그는 10개까지예요','notice':'공지 채널(관리자만 글쓰기, 비공개 아님)만 구독을 열 수 있어요','follow':'구독할 수 없는 채널이에요','follows':'구독은 서버마다 20개까지예요','when':'예약은 20초 뒤부터 30일 안으로 정해 주세요','sched':'예약은 20개까지예요','marks':'저장한 글은 200개까지예요','blocks':'차단은 200명까지예요','blocked':'서로 차단한 사이라 보낼 수 없어요','dmno':'같은 서버에 있거나 친구인 사람에게만 쪽지를 보낼 수 있어요','dms':'쪽지 대화는 100개까지예요','group':'그룹 쪽지는 나를 뺀 2~9명으로 만들어 주세요'};
 
 var sb, me=null, S={servers:[],cur:null,chans:[],members:[],ch:null,msgs:[],reacts:{},refs:{},unread:{},lastRead:0,view:'chat',pane:'list',
-  online:{},typing:{},names:{},hasMore:false,detached:false,reply:null,editing:null,focus:null,pendJoin:null,joinInfo:null,sel:null,q:'',found:[],pinsList:[],invites:[],bans:[],loaded:false,emojis:[],stickers:[],att:null,tray:false,trayTab:'emoji',roles:[],mr:{},acl:[],audit:[],prof:{},disc:null,fwd:null,pendGo:null,goFail:false,atts:[],polls:{},pollIx:{},pollForm:false,events:[],rsvp:[],hooks:[],newHook:null,mutes:{},myRoles:{},prev:{},ogOff:false,threads:{},blocks:{},marks:{},unb:{},dms:[],dm:null,dmMsgs:[],dmMode:false,thr:null,ttl:0,holdRead:null,tmrTray:false,friends:[]};
+  online:{},typing:{},names:{},hasMore:false,detached:false,reply:null,editing:null,focus:null,pendJoin:null,joinInfo:null,sel:null,q:'',found:[],pinsList:[],invites:[],bans:[],loaded:false,emojis:[],stickers:[],att:null,tray:false,trayTab:'emoji',roles:[],mr:{},acl:[],audit:[],prof:{},disc:null,fwd:null,pendGo:null,goFail:false,atts:[],polls:{},pollIx:{},pollForm:false,events:[],rsvp:[],hooks:[],newHook:null,mutes:{},myRoles:{},prev:{},ogOff:false,threads:{},blocks:{},marks:{},unb:{},dms:[],dm:null,dmMsgs:[],dmMode:false,thr:null,ttl:0,holdRead:null,tmrTray:false,friends:[],av:{}};
 var X=null,F=null,G=null;
 var MX={all:null,rx:null,names:[]};
 var rtMe=null, rtSrv=null, nodes={}, noteT=0, tmrRead=0, typeSent=0, tm={};
@@ -89,9 +89,14 @@ function copyText(t){if(navigator.clipboard&&navigator.clipboard.writeText)navig
 function memberOf(u){for(var i=0;i<S.members.length;i++)if(S.members[i].user_id===u)return S.members[i];return null}
 function nameOf(u){var m=memberOf(u),p=S.names[u];return (m&&m.nick)||(p&&(p.display_name||p.username))||'알 수 없음'}
 function userOf(u){var p=S.names[u];return p&&p.username||''}
-function avatar(u,cls){var n=nameOf(u),m=memberOf(u),ap=m&&m.avatar_path;return h('div',{c:'av '+(cls||''),s:'background:'+colorOf(u)},ap?h('img',{src:pubUrl(ap),alt:'',s:'width:100%;height:100%;object-fit:cover;border-radius:50%'}):n.charAt(0).toUpperCase())}
+function profUrl(u){var n=userOf(u);return n?'https://frenchfries777.com/profile/?u='+encodeURIComponent(n):''}
+function openProf(u){var l=profUrl(u);if(l)window.open(l,'_blank','noopener')}
+function loadAv(ids){if(!window.FFAuth||!FFAuth.avatars)return;var need=(ids||[]).filter(function(i,k,a){return i&&!S.av[i]&&a.indexOf(i)===k});if(!need.length)return;
+  FFAuth.avatars(need).then(function(m){var ch=false;for(var k in m)if(m[k]&&S.av[k]!==m[k]){S.av[k]=m[k];ch=true}
+    if(ch)later('av',function(){renderChans();renderMembers();if(S.view==='chat'||S.view==='thread'||S.dmMode)renderMain()},120)},function(){})}
+function avatar(u,cls){var n=nameOf(u),url=S.av[u];return h('div',{c:'av '+(cls||''),s:'background:'+colorOf(u)},url?h('img',{src:url,alt:'',s:'width:100%;height:100%;object-fit:cover;border-radius:50%'}):n.charAt(0).toUpperCase())}
 function confirmBtn(label,cls,fn){var b=h('button',{c:'btn '+(cls||''),t:label}),t=0;b.onclick=function(){if(!b.dataset.arm){b.dataset.arm='1';b.textContent='한 번 더 누르면 실행';t=setTimeout(function(){delete b.dataset.arm;b.textContent=label},4000)}else{clearTimeout(t);fn()}};return b}
-async function loadNames(ids){var need=ids.filter(function(i){return i&&!S.names[i]});need=need.filter(function(v,i,a){return a.indexOf(v)===i});if(!need.length)return;
+async function loadNames(ids){loadAv(ids);var need=ids.filter(function(i){return i&&!S.names[i]});need=need.filter(function(v,i,a){return a.indexOf(v)===i});if(!need.length)return;
   var r=await sb.from('profiles').select('id,username,display_name').in('id',need);(r.data||[]).forEach(function(p){S.names[p.id]=p});need.forEach(function(i){if(!S.names[i])S.names[i]={id:i}})}
 
 /* ───────── 글 꾸미기(굵게·기울임·코드·링크·멘션) — 항상 글자로만 만들어요 ───────── */
@@ -763,7 +768,7 @@ function msgEl(m){
   var ref=m.reply_to&&S.refs[m.reply_to],bot=!!m.bot_name;
   var body=h('div',{c:'bd'});
   if(m.reply_to)body.appendChild(h('div',{c:'rp',onclick:function(){if(nodes[m.reply_to]){nodes[m.reply_to].scrollIntoView({block:'center'});nodes[m.reply_to].classList.add('hl');var n=nodes[m.reply_to];setTimeout(function(){n.classList.remove('hl')},2000)}else openChan(S.ch.id,m.reply_to)}},h('span',{t:'↩'}),ref?[avatar(ref.user_id,'xs'),h('b',{t:nameOf(ref.user_id)}),h('span',{t:(ref.body||'[사진]').slice(0,80)})]:h('span',{t:'지워진 글'})));
-  body.appendChild(h('div',{c:'hdr'},h('span',{c:'who',t:bot?m.bot_name:nameOf(m.user_id),s:(nameClr(m.user_id)?'color:'+nameClr(m.user_id)+';':'')+'cursor:pointer',onclick:function(ev){ev.stopPropagation();if(bot)return;S.sel=m.user_id;renderMembers();if(window.matchMedia&&matchMedia('(max-width:820px)').matches)setPane('members')}}),h('span',{c:'rb '+(bot?'member':role),t:bot?'봇':{owner:'주인',admin:'관리자',member:'멤버'}[role]}),h('span',{c:'tm',t:fmt(m.created_at)}),m.pinned?h('span',{c:'pin',t:'📌 고정'}):null,m.edited_at?h('span',{c:'ed',t:'(수정됨)'}):null,X.tag(m),(bot?[]:rolesOf(m.user_id).slice(0,2)).map(function(r){return h('span',{c:'rb rc',s:'border-color:'+r.color+';color:'+r.color,t:r.name})})));
+  body.appendChild(h('div',{c:'hdr'},h('span',{c:'who',t:bot?m.bot_name:nameOf(m.user_id),s:(nameClr(m.user_id)?'color:'+nameClr(m.user_id)+';':'')+'cursor:pointer',onclick:function(ev){ev.stopPropagation();if(bot)return;openProf(m.user_id)}}),h('span',{c:'rb '+(bot?'member':role),t:bot?'봇':{owner:'주인',admin:'관리자',member:'멤버'}[role]}),h('span',{c:'tm',t:fmt(m.created_at)}),m.pinned?h('span',{c:'pin',t:'📌 고정'}):null,m.edited_at?h('span',{c:'ed',t:'(수정됨)'}):null,X.tag(m),(bot?[]:rolesOf(m.user_id).slice(0,2)).map(function(r){return h('span',{c:'rb rc',s:'border-color:'+r.color+';color:'+r.color,t:r.name})})));
   if(m.fwd_name)body.appendChild(h('div',{c:'fwd',t:'↪ '+m.fwd_name+'님의 글을 전달했어요'}));
   if(S.editing===m.id){var ta=h('textarea',{maxlength:'2000','aria-label':'글 고치기',s:'width:100%;background:var(--bg4);border:0;border-radius:8px;padding:8px;min-height:60px'});ta.value=m.body;
     body.appendChild(ta);body.appendChild(h('div',{c:'row',s:'margin-top:6px'},h('button',{c:'btn p',t:'저장',onclick:function(){var v=ta.value.trim();if(!v)return;act(async function(){await rpc('ptt_edit_msg',{mid:m.id,newbody:v,newmentions:mentionsIn(v)});S.editing=null;m.body=v;m.edited_at=new Date().toISOString();m.mentions=mentionsIn(v);repaint(m.id)})}}),h('button',{c:'btn',t:'취소',onclick:function(){S.editing=null;repaint(m.id)}})));setTimeout(function(){ta.focus()},0)}
@@ -809,8 +814,9 @@ function renderMembers(){
     l=F.sortMembers(l);if(!l.length)return;
     var sec=h('div',null,h('h4',{t:o[1]+' — '+l.length}));
     l.forEach(function(m){var on=statusOf(m.user_id),muted=m.muted_until&&new Date(m.muted_until)>new Date();
-      sec.appendChild(h('button',{c:'mr'+(on?'':' off'),onclick:function(){S.sel=S.sel===m.user_id?null:m.user_id;renderMembers()}},
-        (function(){var a=avatar(m.user_id,'s');if(on)a.appendChild(h('span',{c:'on '+on}));return a})(),h('span',{c:'nm',s:nameClr(m.user_id)?'color:'+nameClr(m.user_id):null,t:nameOf(m.user_id)+(muted?' 🔇':'')})));
+      sec.appendChild(h('div',{c:'mrw'},h('button',{c:'mr'+(on?'':' off'),title:'프로필 페이지 열기',onclick:function(){openProf(m.user_id)}},
+        (function(){var a=avatar(m.user_id,'s');if(on)a.appendChild(h('span',{c:'on '+on}));return a})(),h('span',{c:'nm',s:nameClr(m.user_id)?'color:'+nameClr(m.user_id):null,t:nameOf(m.user_id)+(muted?' 🔇':'')})),
+        h('button',{c:'lnk',t:'⋯','aria-label':nameOf(m.user_id)+' 관리·쪽지',onclick:function(){S.sel=S.sel===m.user_id?null:m.user_id;renderMembers()}})));
       if(S.sel===m.user_id)sec.appendChild(mact(m))});
     p.appendChild(sec)});
 }
@@ -818,7 +824,6 @@ function mact(m){
   var d=h('div',{c:'mact'}),sid=S.cur.id,u=m.user_id,mine=myRole(),mod=function(pm){return u!==me.id&&m.role!=='owner'&&(mine==='owner'||(mine==='admin'&&m.role==='member')||(mine==='member'&&m.role==='member'&&can(pm)))};
   var done=function(fn){return function(){act(async function(){await fn();S.sel=null})}};
   d.appendChild(h('div',{s:'width:100%;color:var(--mu);font-size:12px',t:'@'+userOf(u)+' · '+fmt(m.joined_at)+' 참여'}));
-  var pr=S.prof[u]||{};if(pr.status_msg&&statusOf(u))d.appendChild(h('div',{s:'width:100%;font-size:13px',t:'💬 '+pr.status_msg}));if(pr.bio)d.appendChild(h('div',{s:'width:100%;color:var(--mu);font-size:12px;white-space:pre-wrap',t:pr.bio}));
   X.memberActs(d,u);
   if(mine==='owner'&&u!==me.id&&m.role!=='owner'){d.appendChild(h('button',{c:'btn',t:m.role==='admin'?'관리자 해제':'관리자로',onclick:done(function(){return rpc('ptt_set_role',{sid:sid,uid:u,newrole:m.role==='admin'?'member':'admin'})})}));d.appendChild(confirmBtn('주인 넘기기','',done(function(){return rpc('ptt_transfer',{sid:sid,uid:u})})))}
   if(isAdmin()&&S.roles.length){var rl=h('div',{s:'width:100%;display:flex;flex-wrap:wrap;gap:4px'});S.roles.forEach(function(r){var on=(S.mr[u]||[]).indexOf(r.id)>=0;rl.appendChild(h('button',{c:'btn'+(on?' p':''),s:'border-left:5px solid '+r.color,t:(on?'✓ ':'')+r.name,onclick:function(){act(async function(){await rpc('ptt_assign_role',{sid:sid,uid:u,rid:r.id,v:!on});await loadRoles();renderMembers()})}}))});d.appendChild(rl)}

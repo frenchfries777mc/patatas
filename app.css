@@ -251,3 +251,5 @@ html[data-den=compact] .ch{padding-top:4px;padding-bottom:4px}
 :root[data-th=light] .msg.hl{background:#f3e2b8}
 :root[data-th=light] .tx .mt{background:#f6dc9a;color:#5a3a00}
 :root[data-th=light] .thl{color:#1d5fa8}
+.mrw{display:flex;align-items:center}
+.mrw .mr{flex:1;min-width:0}
